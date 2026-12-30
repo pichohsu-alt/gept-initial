@@ -867,6 +867,81 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let toastTimer = null;
+  function showToast(msg, icon = '✨') {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    document.getElementById('toast-icon').textContent = icon;
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  let audioCtx = null;
+  function playTone(type = 'click') {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.connect(g); g.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now + 0.08); osc.frequency.setValueAtTime(784, now + 0.16);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.3); osc.start(now); osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.setValueAtTime(175, now + 0.1);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25); osc.start(now); osc.stop(now + 0.25);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(560, now);
+        g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07); osc.start(now); osc.stop(now + 0.07);
+      }
+    } catch (e) {}
+  }
+
+  function stopSpeech() {
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) {}
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return showToast('瀏覽器不支援語音朗讀', '⚠️');
+    try {
+      stopSpeech();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = slowSpeech ? 0.65 : 0.92;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function updateCombo(ok) {
+    const b = document.getElementById('combo-badge');
+    if (!b) return;
+    if (ok) {
+      comboCount++;
+      if (comboCount >= 2) {
+        document.getElementById('combo-count').textContent = comboCount;
+        b.classList.remove('hidden'); b.classList.add('flex');
+      }
+    } else {
+      comboCount = 0;
+      b.classList.add('hidden'); b.classList.remove('flex');
+    }
+  }
+
+  function getDayProg(day = currentDay) {
+    if (!state.stageProgress) state.stageProgress = {};
+    if (!state.stageProgress[day]) {
+      state.stageProgress[day] = { vocabCards: [], vocabListen: [], vocabSpell: [], grammar: [], reading: [], listening: [] };
+    }
+    return state.stageProgress[day];
+  }
+
   function updateHeader() {
     document.getElementById('user-avatar').textContent = state.avatar;
     document.getElementById('stat-coins').textContent = state.coins;
