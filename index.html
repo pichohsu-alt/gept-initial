@@ -780,7 +780,8 @@ document.addEventListener('DOMContentLoaded', () => {
       libQueue: { current: null, next: null },
       libQuizzes: {},
       libQuizDone: {},
-      hiddenBuiltins: []
+      hiddenBuiltins: [],
+      srs: {}
     };
   }
 
@@ -803,12 +804,22 @@ document.addEventListener('DOMContentLoaded', () => {
           libQueue: parsed.libQueue || { current: null, next: null },
           libQuizzes: parsed.libQuizzes || {},
           libQuizDone: parsed.libQuizDone || {},
-          hiddenBuiltins: Array.isArray(parsed.hiddenBuiltins) ? parsed.hiddenBuiltins : []
+          hiddenBuiltins: Array.isArray(parsed.hiddenBuiltins) ? parsed.hiddenBuiltins : [],
+          srs: parsed.srs || {}
         };
       }
     } catch (e) {}
     return createDefaultState();
   }
+
+  const SRS_INTERVALS = [
+    { label: '重來', sub: '1 分鐘後', ms: 60 * 1000, cls: 'from-rose-500 to-pink-600' },
+    { label: '困難', sub: '5 分鐘後', ms: 5 * 60 * 1000, cls: 'from-orange-400 to-orange-600' },
+    { label: '有點印象', sub: '1 天後', ms: 24 * 60 * 60 * 1000, cls: 'from-amber-400 to-yellow-500' },
+    { label: '模糊', sub: '3 天後', ms: 3 * 24 * 60 * 60 * 1000, cls: 'from-emerald-400 to-green-600' },
+    { label: '清楚', sub: '7 天後', ms: 7 * 24 * 60 * 60 * 1000, cls: 'from-sky-400 to-blue-600' },
+    { label: '熟記', sub: '14 天後', ms: 14 * 24 * 60 * 60 * 1000, cls: 'from-violet-500 to-purple-600' }
+  ];
 
   let state = loadState();
   let boundEmail = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
@@ -1000,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderStage() {
-    stopSpeech();
+    if (typeof stopSpeech === 'function') stopSpeech();
     const box = document.getElementById('stage-content');
     box.innerHTML = '';
     const d = WEEK1[currentDay];
@@ -1012,7 +1023,8 @@ document.addEventListener('DOMContentLoaded', () => {
       [
         { id: 'cards', label: `🃏 翻翻卡 (${prog.vocabCards.length}/${d.vocab.length})`, activeCls: 'bg-pink-400 text-white' },
         { id: 'listen', label: `🎧 聽音辨字 (${prog.vocabListen.length}/${d.vocab.length})`, activeCls: 'bg-cyan-500 text-white' },
-        { id: 'spell', label: `✍️ 拼字填空 (${prog.vocabSpell.length}/${d.vocab.length})`, activeCls: 'bg-purple-500 text-white' }
+        { id: 'spell', label: `✍️ 拼字填空 (${prog.vocabSpell.length}/${d.vocab.length})`, activeCls: 'bg-purple-500 text-white' },
+        { id: 'srs', label: '🧠 智慧翻卡', activeCls: 'bg-slate-900 text-white' }
       ].forEach(m => {
         const b = document.createElement('button');
         b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-candy ${vocabMode === m.id ? m.activeCls : 'bg-gray-100 text-gray-600'}`;
@@ -1077,6 +1089,99 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           box.appendChild(card);
         });
+      } else if (vocabMode === 'srs') {
+        if (!state.srs) state.srs = {};
+        const now = Date.now();
+        const dueList = d.vocab.filter(w => {
+          const s = state.srs[w.en];
+          return !s || (!s.mastered && (!s.nextAt || s.nextAt <= now));
+        }).sort((a, b) => (state.srs[a.en]?.nextAt ?? 0) - (state.srs[b.en]?.nextAt ?? 0));
+
+        const topBar = document.createElement('div');
+        topBar.className = 'flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-600 mb-4 px-1';
+        topBar.innerHTML = `<span>今日剩餘待複習：<b class="text-purple-800">${dueList.length}</b> 字</span><span class="text-slate-500">排程：1分 / 5分 / 1天 / 3天 / 7天 / 14天</span>`;
+        box.appendChild(topBar);
+
+        if (dueList.length === 0) {
+          const doneBox = document.createElement('div');
+          doneBox.className = 'text-center py-12 px-6 rounded-3xl bg-emerald-50 border-2 border-emerald-200 space-y-3';
+          doneBox.innerHTML = `<div class="text-5xl">🎉</div><div class="font-black text-xl text-emerald-800">今天目前沒有待複習單字！</div><div class="text-xs sm:text-sm text-emerald-700">所有單字都已排入記憶曲線，到期當天會自動出現喔！</div><button type="button" id="btn-srs-reset-all" class="mt-2 px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold btn-candy">🔄 重新複習全部單字</button>`;
+          doneBox.querySelector('#btn-srs-reset-all').addEventListener('click', () => {
+            d.vocab.forEach(w => { delete state.srs[w.en]; });
+            saveState();
+            renderStage();
+          });
+          box.appendChild(doneBox);
+        } else {
+          const w = dueList[0];
+          const cardWrap = document.createElement('div');
+          cardWrap.className = 'max-w-2xl mx-auto space-y-4';
+          cardWrap.innerHTML = `
+            <div class="flip-wrap h-64 sm:h-72 cursor-pointer">
+              <div class="flip-inner" id="srs-active-flip">
+                <div class="flip-front rounded-3xl bg-white border-2 border-pink-200 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-2">
+                  <div class="text-4xl mb-1">${w.icon || '✨'}</div>
+                  <div class="flex items-center justify-center gap-3">
+                    <span class="font-cute font-black text-3xl sm:text-4xl text-purple-800 tracking-tight">${w.en}</span>
+                    <button type="button" id="btn-srs-say" class="w-10 h-10 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-600 flex items-center justify-center text-lg border border-pink-200 btn-candy">🔊</button>
+                  </div>
+                  <div class="text-xs text-gray-400 font-medium mt-3">點擊卡片顯示中文與例句</div>
+                </div>
+                <div class="flip-back rounded-3xl bg-gradient-to-br from-purple-700 to-pink-600 border-2 border-white shadow-lg p-6 flex flex-col items-center justify-center text-center gap-2">
+                  <div class="font-black text-2xl sm:text-3xl text-yellow-200">${w.zh}</div>
+                  <div class="text-sm font-bold text-white/95 mt-1">${w.ex || ''}</div>
+                  <div class="text-xs text-white/75 mt-3">點擊卡片翻回正面 · 請在下方選擇記憶熟練度</div>
+                </div>
+              </div>
+            </div>
+            <div id="srs-rating-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>`;
+
+          const flipEl = cardWrap.querySelector('#srs-active-flip');
+          cardWrap.querySelector('.flip-wrap').addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+            flipEl.classList.toggle('is-flipped');
+          });
+          cardWrap.querySelector('#btn-srs-say').addEventListener('click', e => {
+            e.stopPropagation();
+            speak(w.en);
+          });
+
+          const btnGrid = cardWrap.querySelector('#srs-rating-grid');
+          SRS_INTERVALS.forEach(iv => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `py-3.5 px-3 rounded-2xl bg-gradient-to-b ${iv.cls} text-white shadow-md btn-candy flex flex-col items-center justify-center`;
+            b.innerHTML = `<span class="font-black text-sm sm:text-base leading-tight">${iv.label}</span><span class="text-[11px] font-bold opacity-90 mt-0.5">${iv.sub}</span>`;
+            b.addEventListener('click', () => {
+              const targetTs = Date.now() + iv.ms;
+              const td = new Date(targetTs);
+              const dueDate = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+              state.srs[w.en] = { mastered: iv.label === '熟記', label: iv.label, nextAt: targetTs, dueDate };
+              state.coins += 1;
+              saveState();
+              playTone('correct');
+              showToast(`「${w.en}」已排入 ${iv.ms >= 86400000 ? dueDate + ' (' + iv.sub + ')' : iv.sub} 複習！`, '📅');
+              renderStage();
+            });
+            btnGrid.appendChild(b);
+          });
+          box.appendChild(cardWrap);
+        }
+
+        const scheduled = d.vocab.filter(w => state.srs[w.en] && state.srs[w.en].nextAt > now && state.srs[w.en].dueDate);
+        if (scheduled.length > 0) {
+          const byDate = {};
+          scheduled.forEach(w => {
+            const dKey = state.srs[w.en].dueDate;
+            if (!byDate[dKey]) byDate[dKey] = [];
+            byDate[dKey].push(`${w.en}（${state.srs[w.en].label}）`);
+          });
+          const schedBox = document.createElement('div');
+          schedBox.className = 'max-w-2xl mx-auto mt-5 p-4 rounded-2xl bg-purple-50/80 border border-purple-200 space-y-2';
+          schedBox.innerHTML = `<div class="text-xs font-black text-purple-800">📅 即將複習排程（到期當日會自動匯入待複習清單）</div>` +
+            Object.keys(byDate).sort().map(dk => `<div class="text-xs text-slate-700"><span class="font-bold text-purple-700">${dk}</span>：${byDate[dk].join('、')}</div>`).join('');
+          box.appendChild(schedBox);
+        }
       } else {
         d.vocab.forEach((w, i) => {
           const card = document.createElement('div');
