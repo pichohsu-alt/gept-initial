@@ -142,6 +142,17 @@
     </div>
   </div>
 
+  <!-- Daily Log Modal -->
+  <div id="daily-log-modal" class="fixed inset-0 z-[116] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-md w-full animate-pop space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-lg text-purple-700 flex items-center gap-2"><span>📅</span> 每日學習紀錄</h3>
+        <button id="btn-close-daily-log" type="button" class="px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-bold btn-candy">關閉</button>
+      </div>
+      <div id="daily-log-list" class="max-h-72 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
   <!-- Top Gamification Header -->
   <header class="sticky top-0 z-40 px-3 pt-3 sm:px-6">
     <div class="max-w-5xl mx-auto glass-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -196,6 +207,30 @@
 
     <!-- TAB: HOME -->
     <section id="tab-home" class="space-y-4">
+      <!-- Daily Mission Banner -->
+      <div class="rounded-3xl p-4 sm:p-5 bg-slate-900 border-2 border-amber-500/70 shadow-lg text-white space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-black text-base sm:text-lg text-amber-300 flex items-center gap-2">
+              <span>🎯</span>
+              <span id="daily-mission-title">今日任務：2026-12-31（第 1 組）</span>
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5">
+              完成「單字・文法・閱讀・聽力」4 項任務後，系統會自動記錄於當日日誌並產生下一組新內容！
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-open-daily-log" type="button" class="px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold btn-candy flex items-center gap-1.5">
+              <span>📅</span> 每日紀錄
+            </button>
+            <button id="btn-next-mission-set" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs font-black btn-candy flex items-center gap-1.5">
+              <span>🔄</span> 立即換一組新任務
+            </button>
+          </div>
+        </div>
+        <div id="daily-mission-pills" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+
       <!-- Day Selector -->
       <div class="glass-card rounded-3xl p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -781,7 +816,10 @@ document.addEventListener('DOMContentLoaded', () => {
       libQuizzes: {},
       libQuizDone: {},
       hiddenBuiltins: [],
-      srs: {}
+      srs: {},
+      dailyLog: {},
+      missionSet: 1,
+      missionDone: {}
     };
   }
 
@@ -805,7 +843,10 @@ document.addEventListener('DOMContentLoaded', () => {
           libQuizzes: parsed.libQuizzes || {},
           libQuizDone: parsed.libQuizDone || {},
           hiddenBuiltins: Array.isArray(parsed.hiddenBuiltins) ? parsed.hiddenBuiltins : [],
-          srs: parsed.srs || {}
+          srs: parsed.srs || {},
+          dailyLog: parsed.dailyLog || {},
+          missionSet: typeof parsed.missionSet === 'number' ? parsed.missionSet : 1,
+          missionDone: parsed.missionDone || {}
         };
       }
     } catch (e) {}
@@ -951,6 +992,91 @@ document.addEventListener('DOMContentLoaded', () => {
       state.stageProgress[day] = { vocabCards: [], vocabListen: [], vocabSpell: [], grammar: [], reading: [], listening: [] };
     }
     return state.stageProgress[day];
+  }
+
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function renderDailyMission() {
+    const today = getTodayKey();
+    const titleEl = document.getElementById('daily-mission-title');
+    const pillsEl = document.getElementById('daily-mission-pills');
+    if (!titleEl || !pillsEl) return;
+    if (!state.missionDone) state.missionDone = {};
+    if (!state.dailyLog) state.dailyLog = {};
+    titleEl.textContent = `今日任務：${today}（第 ${state.missionSet || 1} 組）`;
+
+    const tasks = [
+      { id: 'vocab', icon: '📘', label: '單字' },
+      { id: 'grammar', icon: '🖋️', label: '文法' },
+      { id: 'reading', icon: '📰', label: '閱讀' },
+      { id: 'listening', icon: '🎧', label: '聽力' }
+    ];
+    pillsEl.innerHTML = '';
+    tasks.forEach(t => {
+      const done = !!state.missionDone[t.id];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `px-4 py-2.5 rounded-full border text-xs sm:text-sm font-bold flex items-center justify-between gap-2 btn-candy ${
+        done ? 'bg-emerald-950/70 border-emerald-400 text-emerald-300' : 'bg-slate-800/80 border-slate-600 text-slate-200 hover:border-amber-400'
+      }`;
+      btn.innerHTML = `<span class="flex items-center gap-1.5"><span>${t.icon}</span><span>${t.label}</span></span><span class="text-[11px] font-black">${done ? '✅ 完成' : '未完成'}</span>`;
+      btn.addEventListener('click', () => markDailyTaskDone(t.id, true));
+      pillsEl.appendChild(btn);
+    });
+  }
+
+  function markDailyTaskDone(taskId, manualToggle = false) {
+    if (!state.missionDone) state.missionDone = {};
+    if (!state.dailyLog) state.dailyLog = {};
+    if (manualToggle && state.missionDone[taskId]) {
+      delete state.missionDone[taskId];
+      saveState();
+      renderDailyMission();
+      return;
+    }
+    state.missionDone[taskId] = true;
+    const today = getTodayKey();
+    const allDone = ['vocab', 'grammar', 'reading', 'listening'].every(k => state.missionDone[k]);
+    if (allDone) {
+      if (!state.dailyLog[today]) state.dailyLog[today] = { sets: 0 };
+      state.dailyLog[today].sets = (state.dailyLog[today].sets || 0) + 1;
+      state.dailyLog[today].lastAt = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+      state.coins = (state.coins || 0) + 5;
+      showToast(`🎉 完成第 ${state.missionSet || 1} 組今日任務！+5 金幣並自動產生下一組`, '🏆');
+      launchConfetti();
+      state.missionSet = (state.missionSet || 1) + 1;
+      state.missionDone = {};
+      const keys = Object.keys(WEEK1);
+      currentDay = keys[(keys.indexOf(currentDay) + 1) % keys.length];
+      renderDayTabs();
+      updateDayUI();
+      renderStage();
+    }
+    saveState();
+    renderDailyMission();
+  }
+
+  function openDailyLogModal() {
+    const modal = document.getElementById('daily-log-modal');
+    const listEl = document.getElementById('daily-log-list');
+    if (!modal || !listEl) return;
+    const log = state.dailyLog || {};
+    const dates = Object.keys(log).sort().reverse();
+    if (dates.length === 0) {
+      listEl.innerHTML = `<div class="py-6 text-center text-slate-500 font-bold">目前還沒有完成的任務組紀錄，快完成 4 項任務吧！</div>`;
+    } else {
+      listEl.innerHTML = dates.map(dk => {
+        const entry = log[dk];
+        return `<div class="p-3 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-2">
+          <span class="font-black text-purple-900">📅 ${dk}</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">完成 ${entry.sets || 1} 組${entry.lastAt ? ' · ' + entry.lastAt : ''}</span>
+        </div>`;
+      }).join('');
+    }
+    modal.classList.remove('hidden');
   }
 
   function updateHeader() {
@@ -2583,6 +2709,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.querySelectorAll('.nav-btn, .nav-m-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  document.getElementById('btn-open-daily-log').addEventListener('click', openDailyLogModal);
+  document.getElementById('btn-close-daily-log').addEventListener('click', () => document.getElementById('daily-log-modal').classList.add('hidden'));
+  document.getElementById('btn-next-mission-set').addEventListener('click', () => {
+    state.missionSet = (state.missionSet || 1) + 1;
+    state.missionDone = {};
+    const keys = Object.keys(WEEK1);
+    currentDay = keys[(keys.indexOf(currentDay) + 1) % keys.length];
+    saveState();
+    renderDailyMission();
+    renderDayTabs();
+    updateDayUI();
+    renderStage();
+    showToast(`已切換為第 ${state.missionSet} 組新任務！`, '🔄');
+  });
   document.getElementById('btn-home-goto-lib').addEventListener('click', () => switchTab('library'));
   document.getElementById('btn-float-home').addEventListener('click', () => { switchTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.getElementById('btn-float-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -2756,6 +2896,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial render
   updateHeader();
+  renderDailyMission();
   renderDayTabs();
   updateDayUI();
   renderStage();
