@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="GEPT中級樂園" />
-  <meta name="theme-color" content="#e0e7ff" />
-  <title>GEPT 中級 4 個月冒險樂園 ✨</title>
+  <meta name="apple-mobile-web-app-title" content="GEPT冒險樂園" />
+  <meta name="theme-color" content="#fce7f3" />
+  <title>GEPT 英文冒險樂園 ✨</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
-      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 45%, #f5f3ff 100%);
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 45%, #ecfeff 100%);
       min-height: 100vh;
-      color: #1e293b;
+      color: #334155;
       overflow-x: hidden;
     }
     .font-cute { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; }
@@ -23,7 +23,7 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border: 2px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.14), 0 4px 10px -2px rgba(59, 130, 246, 0.1);
+      box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.14), 0 4px 10px -2px rgba(139, 92, 246, 0.1);
     }
     .btn-candy {
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -31,7 +31,7 @@
     }
     .btn-candy:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
     .btn-candy:active:not(:disabled) { transform: translateY(2px) scale(0.98); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
-    .stage-active { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25); }
+    .stage-active { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28); border-color: #ec4899 !important; }
     .flip-wrap { perspective: 1000px; }
     .flip-inner {
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -57,7 +57,7 @@
 <body class="pb-24 md:pb-10">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full glass-card border-indigo-300 text-indigo-700 font-bold text-sm flex items-center gap-2 shadow-xl animate-pop">
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-full glass-card border-pink-300 text-pink-700 font-bold text-sm flex items-center gap-2 shadow-xl animate-pop">
     <span id="toast-icon">✨</span>
     <span id="toast-msg"></span>
   </div>
@@ -66,37 +66,47 @@
   <div id="daily-log-modal" class="fixed inset-0 z-[116] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl p-6 max-w-md w-full animate-pop space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-black text-lg text-indigo-800 flex items-center gap-2"><span>📅</span> 每日學習紀錄</h3>
+        <h3 class="font-black text-lg text-purple-800 flex items-center gap-2"><span>📅</span> 每日學習紀錄</h3>
         <button id="btn-close-daily-log" type="button" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold btn-candy">關閉</button>
       </div>
       <div id="daily-log-list" class="max-h-72 overflow-y-auto space-y-2 text-xs"></div>
     </div>
   </div>
 
-  <!-- Student Name & Email Bind Modal -->
+  <!-- Avatar Modal -->
+  <div id="avatar-modal" class="fixed inset-0 z-[110] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center animate-pop">
+      <h3 class="font-black text-lg text-pink-700 mb-3">選擇你的冒險頭像</h3>
+      <div id="avatar-options" class="grid grid-cols-4 gap-3 mb-4"></div>
+      <button id="btn-close-avatar" type="button" class="px-6 py-2 rounded-full bg-pink-500 text-white font-bold text-sm btn-candy">關閉</button>
+    </div>
+  </div>
+
+  <!-- Email Bind Modal -->
   <div id="email-modal" class="fixed inset-0 z-[115] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
       <div class="text-center">
         <div class="text-4xl mb-1">📧</div>
-        <h3 class="font-black text-lg text-indigo-800">綁定姓名與 Email</h3>
-        <p class="text-xs text-slate-500 font-medium mt-1">綁定後，金幣點數、每日紀錄與錯題都會專屬保存，並同步至 Google 試算表！</p>
+        <h3 class="font-black text-lg text-purple-800">綁定 Email 保存進度</h3>
+        <p class="text-xs text-gray-500 font-medium mt-1">綁定後，金幣、每日紀錄與錯題都會專屬保存！</p>
       </div>
-      <div id="email-current-status" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 text-center"></div>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-indigo-700 mb-1">姓名 / 暱稱</label>
-          <input id="student-name-input" type="text" placeholder="例如：王小明" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-indigo-200 bg-white text-sm font-bold outline-none focus:border-blue-400">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-indigo-700 mb-1">Email 信箱</label>
-          <input id="email-bind-input" type="email" placeholder="例如：gept.mid@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-indigo-200 bg-white text-sm font-bold outline-none focus:border-blue-400">
-        </div>
-      </div>
+      <input id="email-bind-input" type="email" placeholder="例如：gept.kid@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-purple-200 bg-white text-sm font-bold outline-none focus:border-pink-400">
       <div class="flex gap-2">
-        <button id="btn-unbind-email" type="button" class="hidden px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs btn-candy">登出</button>
-        <button id="btn-cancel-email" type="button" class="flex-1 py-2 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm btn-candy">取消</button>
-        <button id="btn-confirm-email" type="button" class="flex-1 py-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-bold text-sm btn-candy">綁定並載入</button>
+        <button id="btn-cancel-email" type="button" class="flex-1 py-2 rounded-2xl bg-gray-100 text-gray-600 font-bold text-sm btn-candy">取消</button>
+        <button id="btn-confirm-email" type="button" class="flex-1 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-sm btn-candy">綁定並載入</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="install-modal" class="fixed inset-0 z-[116] hidden bg-black/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full animate-pop space-y-4">
+      <div class="text-center">
+        <div class="text-4xl mb-1">📱</div>
+        <h3 class="font-black text-lg text-purple-800">加入手機 / iPad 主畫面</h3>
+        <p class="text-xs text-gray-500 font-medium mt-1">用 Safari 或 Chrome 打開後，點「分享 → 加入主畫面」即可全螢幕開啟！</p>
+      </div>
+      <button id="btn-close-install" type="button" class="w-full py-2.5 rounded-2xl bg-pink-500 text-white font-bold text-sm btn-candy">我知道了 ✨</button>
     </div>
   </div>
 
@@ -104,30 +114,33 @@
   <header class="sticky top-0 z-40 px-3 pt-3 sm:px-6">
     <div class="max-w-5xl mx-auto glass-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-2xl sm:text-3xl shadow-md text-white font-black">
-          🎓
-          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-amber-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-white text-indigo-900">1</span>
-        </div>
+        <button id="btn-open-avatar" type="button" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center text-3xl shadow-inner btn-candy border-2 border-white">
+          <span id="user-avatar">🦄</span>
+          <span id="user-level-badge" class="absolute -bottom-1 -right-1 bg-amber-300 text-xs font-black rounded-full w-5 h-5 flex items-center justify-center border border-white text-purple-900">1</span>
+        </button>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-black text-base sm:text-lg text-indigo-800 leading-tight">GEPT 中級 4 個月冒險樂園</h1>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold hidden sm:inline">16週衝刺</span>
-          </div>
-          <div class="flex items-center gap-2 mt-0.5 text-xs font-bold text-slate-500">
+          <h1 class="font-black text-base sm:text-lg text-purple-800 leading-tight">GEPT 英文冒險樂園</h1>
+          <div class="flex items-center gap-2 mt-0.5 text-xs font-bold text-gray-500">
             <span id="streak-badge" class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">🔥 連續 1 天</span>
-            <span class="hidden sm:inline text-indigo-500">單字來源：GEPT_Intermediate.pdf</span>
+            <span class="hidden sm:inline text-pink-500">全民英檢初級衝刺</span>
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
+        <div id="combo-badge" class="hidden items-center gap-1 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-3 py-1 rounded-full font-black text-xs shadow-md">
+          <span>🔥</span><span id="combo-count">0</span> 連擊
+        </div>
         <button id="btn-open-email" type="button" class="flex items-center gap-1 bg-sky-100 hover:bg-sky-200 px-3 py-1.5 rounded-full border-2 border-sky-200 font-bold text-sky-700 text-xs sm:text-sm btn-candy">
           <span>📧</span><span id="email-badge-text">登入 / 綁定</span>
+        </button>
+        <button id="btn-open-install" type="button" class="flex items-center gap-1 bg-purple-100 hover:bg-purple-200 px-3 py-1.5 rounded-full border-2 border-purple-200 font-bold text-purple-700 text-xs sm:text-sm btn-candy">
+          <span>📱</span><span class="hidden sm:inline">安裝 App</span>
         </button>
         <div class="flex items-center gap-1 bg-yellow-100 px-3 py-1.5 rounded-full border-2 border-yellow-200 font-black text-yellow-700 text-sm">
           <span>🪙</span><span id="stat-coins">0</span> 金幣
         </div>
-        <button id="btn-speed" type="button" class="flex items-center gap-1 bg-indigo-100 hover:bg-indigo-200 px-3 py-1.5 rounded-full border-2 border-indigo-200 font-bold text-indigo-700 text-xs sm:text-sm btn-candy">
+        <button id="btn-speed" type="button" class="flex items-center gap-1 bg-pink-100 hover:bg-pink-200 px-3 py-1.5 rounded-full border-2 border-pink-200 font-bold text-pink-700 text-xs sm:text-sm btn-candy">
           <span>🔊</span><span id="speed-label">正常</span>
         </button>
       </div>
@@ -136,12 +149,10 @@
 
   <!-- Desktop Nav -->
   <nav class="max-w-5xl mx-auto px-3 sm:px-6 mt-4 hidden md:flex items-center gap-2">
-    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-indigo-600 text-white">🏰 今日挑戰</button>
-    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">📚 故事書庫</button>
-    <button data-tab="plan" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">🗺️ 4個月計畫</button>
-    <button data-tab="resources" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">🌐 免費資源庫</button>
-    <button data-tab="rewards" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">🎁 金幣兌換</button>
-    <button data-tab="backup" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-indigo-700">💾 備份還原</button>
+    <button data-tab="home" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-pink-500 text-white">🏰 今日冒險</button>
+    <button data-tab="library" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-purple-700">📚 故事書庫</button>
+    <button data-tab="map" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-purple-700">🗺️ 12週地圖</button>
+    <button data-tab="rewards" class="nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy bg-white text-purple-700">🎁 金幣兌換</button>
   </nav>
 
   <!-- Main Content -->
@@ -173,50 +184,52 @@
         <div id="daily-mission-pills" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
+      <!-- Day Selector -->
       <div class="glass-card rounded-3xl p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="font-black text-indigo-800 flex items-center gap-2 text-base sm:text-lg">
-            <span>📅</span> 選擇衝刺主題（依主題分類記憶更輕鬆）
+          <h2 class="font-black text-purple-800 flex items-center gap-2 text-base sm:text-lg">
+            <span>📅</span> 選擇今天的練習日
           </h2>
-          <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">含學術字彙 L1–L10 標記</span>
+          <span class="text-xs font-bold bg-pink-100 text-pink-700 px-3 py-1 rounded-full">GEPT 初級四選一題型</span>
         </div>
-        <div id="unit-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="day-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
+      <!-- Stage Panel -->
       <div class="glass-card rounded-3xl p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 id="current-unit-title" class="font-black text-lg sm:text-xl text-indigo-700">主題 1：學術與思考</h3>
-            <p id="current-unit-subtitle" class="text-xs sm:text-sm text-slate-500 font-medium">點擊下方關卡開始練習中級必考字彙與句型！</p>
+            <h3 id="current-day-title" class="font-black text-lg sm:text-xl text-purple-800">Day 1：認識新朋友與打招呼</h3>
+            <p id="current-day-subtitle" class="text-xs sm:text-sm text-gray-500 font-medium">點擊下方關卡開始闖關賺金幣！</p>
           </div>
           <div class="text-right">
-            <span class="text-xs font-bold text-indigo-600">單字熟悉：<span id="unit-prog-text">0/0</span></span>
-            <div class="w-36 sm:w-44 h-3 bg-indigo-100 rounded-full overflow-hidden mt-1 border border-indigo-200">
-              <div id="unit-prog-bar" class="h-full bg-gradient-to-r from-indigo-500 to-blue-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <span class="text-xs font-bold text-pink-600">單字熟悉：<span id="day-prog-text">0/0</span></span>
+            <div class="w-36 sm:w-44 h-3 bg-pink-100 rounded-full overflow-hidden mt-1 border border-pink-200">
+              <div id="day-prog-bar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
-          <button data-stage="vocab" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-blue-50 border-blue-200">
-            <div class="text-2xl sm:text-3xl">📘</div>
-            <div class="font-black text-blue-800 mt-1 text-sm sm:text-base">單字魔法屋</div>
-            <div class="text-[11px] text-blue-600 font-medium">翻卡・測驗・智慧複習</div>
+          <button data-stage="vocab" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-pink-50 border-pink-200">
+            <div class="text-2xl sm:text-3xl">🔤</div>
+            <div class="font-black text-pink-800 mt-1 text-sm sm:text-base">單字魔法屋</div>
+            <div class="text-[11px] text-pink-600 font-medium">翻卡・聽音・拼字</div>
           </button>
-          <button data-stage="grammar" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-indigo-50 border-indigo-200">
-            <div class="text-2xl sm:text-3xl">✍️</div>
-            <div class="font-black text-indigo-800 mt-1 text-sm sm:text-base">中級文法挑戰</div>
-            <div class="text-[11px] text-indigo-600 font-medium">句型・時態・分詞</div>
+          <button data-stage="grammar" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-purple-50 border-purple-200">
+            <div class="text-2xl sm:text-3xl">🧚</div>
+            <div class="font-black text-purple-800 mt-1 text-sm sm:text-base">文法小精靈</div>
+            <div class="text-[11px] text-purple-600 font-medium">句型・be動詞・問句</div>
           </button>
           <button data-stage="reading" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-emerald-50 border-emerald-200">
-            <div class="text-2xl sm:text-3xl">📰</div>
+            <div class="text-2xl sm:text-3xl">📖</div>
             <div class="font-black text-emerald-800 mt-1 text-sm sm:text-base">閱讀挑戰</div>
-            <div class="text-[11px] text-emerald-600 font-medium">四選一閱讀理解</div>
+            <div class="text-[11px] text-emerald-600 font-medium">故事理解・四選一</div>
           </button>
           <button data-stage="listening" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-cyan-50 border-cyan-200">
             <div class="text-2xl sm:text-3xl">🎧</div>
             <div class="font-black text-cyan-800 mt-1 text-sm sm:text-base">聽力挑戰</div>
-            <div class="text-[11px] text-cyan-600 font-medium">朗讀・四選一測驗</div>
+            <div class="text-[11px] text-cyan-600 font-medium">聽力測驗・四選一</div>
           </button>
           <button data-stage="review" type="button" class="stage-btn p-3 sm:p-4 rounded-2xl border-2 text-left btn-candy bg-amber-50 border-amber-200">
             <div class="text-2xl sm:text-3xl">👾</div>
@@ -225,18 +238,18 @@
           </button>
         </div>
 
-        <div id="stage-content" class="pt-4 border-t-2 border-dashed border-indigo-100"></div>
+        <div id="stage-content" class="pt-4 border-t-2 border-dashed border-pink-100"></div>
       </div>
 
       <!-- 當週書櫃學習區 -->
       <div id="home-library-card" class="glass-card rounded-3xl p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 class="font-black text-base sm:text-lg text-indigo-800 flex items-center gap-2">
+            <h3 class="font-black text-base sm:text-lg text-purple-800 flex items-center gap-2">
               <span>📚</span> 當週書櫃學習
               <span id="home-lib-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">槽位 0/2</span>
             </h3>
-            <p class="text-xs text-slate-500 font-medium mt-0.5">從故事書庫匯入的單字會自動分成七天（週一～週日），完成後可切換至下週書櫃！</p>
+            <p class="text-xs text-gray-500 font-medium mt-0.5">從故事書庫匯入的單字會自動分成七天（週一～週日），完成後可切換至下週書櫃！</p>
           </div>
           <button id="btn-home-goto-lib" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs font-black btn-candy">📂 管理書櫃 (最多2本)</button>
         </div>
@@ -249,10 +262,10 @@
       <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-black text-xl text-indigo-800 flex items-center gap-2"><span>📚</span> 故事書庫（課外書 PDF 與音檔匯入區）</h2>
-            <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">可匯入英文小說、分級讀本 PDF 與 MP3/M4A 音檔，系統會自動建立資料夾並保存在本機。</p>
+            <h2 class="font-black text-xl text-purple-800 flex items-center gap-2"><span>📚</span> 故事書庫（課外書 PDF 與音檔匯入區）</h2>
+            <p class="text-xs sm:text-sm text-gray-500 font-medium mt-0.5">可匯入英文繪本、短篇故事 PDF 與 MP3/M4A 音檔，系統會自動建立資料夾並保存在本機。</p>
           </div>
-          <button id="btn-toggle-import" type="button" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm btn-candy">+ 匯入新課外書</button>
+          <button id="btn-toggle-import" type="button" class="px-4 py-2 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-sm btn-candy">+ 匯入新課外書</button>
         </div>
 
         <div id="import-panel" class="p-4 rounded-2xl bg-amber-50/80 border-2 border-dashed border-amber-300 space-y-3">
@@ -271,9 +284,9 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="import-preview-text" class="text-xs font-bold text-slate-600">尚未選擇檔案（可只選 PDF、只選音檔，或兩者一起匯入到同一資料夾）</span>
+            <span id="import-preview-text" class="text-xs font-bold text-gray-600">尚未選擇檔案（可只選 PDF、只選音檔，或兩者一起匯入到同一資料夾）</span>
             <div class="flex gap-2">
-              <button id="btn-cancel-import" type="button" class="px-4 py-1.5 rounded-xl bg-white text-slate-500 border border-slate-200 text-xs font-bold">收起</button>
+              <button id="btn-cancel-import" type="button" class="px-4 py-1.5 rounded-xl bg-white text-gray-500 border border-gray-200 text-xs font-bold">收起</button>
               <button id="btn-confirm-import" type="button" class="px-5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black btn-candy">✨ 匯入到同一資料夾</button>
             </div>
           </div>
@@ -283,10 +296,10 @@
       </div>
 
       <div id="library-viewer" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-indigo-100 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-pink-100 pb-3">
           <div>
-            <h3 id="viewer-folder-title" class="font-black text-lg text-indigo-800">📁 書櫃資料夾</h3>
-            <p class="text-xs text-slate-500 font-bold mt-0.5">點擊下方檔案即可播放音檔或開啟 PDF 閱讀</p>
+            <h3 id="viewer-folder-title" class="font-black text-lg text-purple-800">📁 書櫃資料夾</h3>
+            <p class="text-xs text-gray-500 font-bold mt-0.5">點擊下方檔案即可播放音檔或開啟 PDF 閱讀</p>
           </div>
           <div class="flex items-center gap-2">
             <button id="btn-viewer-done" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs btn-candy">✅ 讀完領獎勵 (+2🪙)</button>
@@ -298,357 +311,231 @@
       </div>
     </section>
 
-    <!-- TAB: 4-MONTH PLAN -->
-    <section id="tab-plan" class="hidden space-y-4">
+    <!-- TAB: 12-WEEK MAP -->
+    <section id="tab-map" class="hidden space-y-4">
       <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <h2 class="font-black text-xl text-indigo-800 mb-1">🗺️ GEPT 中級 4 個月（16 週）衝刺地圖</h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">每天 40–60 分鐘：單字 20 分 ＋ 文法/閱讀 20 分 ＋ 聽力 15 分，穩穩拿下中級證書！</p>
-        <div id="plan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      </div>
-    </section>
-
-    <!-- TAB: FREE RESOURCES -->
-    <section id="tab-resources" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <h2 class="font-black text-xl text-indigo-800 mb-1">🌐 網路免費 GEPT 中級學習資源</h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">精選全球免費、無廣告干擾的聽力、閱讀、文法與官方模擬試題資源：</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <a href="https://www.gept.org.tw/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-100 hover:border-indigo-400 transition block">
-            <div class="font-black text-indigo-800">🏛️ LTTC 全民英檢官方網站</div>
-            <p class="text-xs text-slate-600 mt-1">免費下載中級初試／複試官方模擬試題、考前須知與參考字表。</p>
-          </a>
-          <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-100 hover:border-blue-400 transition block">
-            <div class="font-black text-blue-800">🎧 BBC Learning English</div>
-            <p class="text-xs text-slate-600 mt-1">推薦「6 Minute English」單元，長度與難度完美符合 GEPT 中級聽力！</p>
-          </a>
-          <a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-100 hover:border-emerald-400 transition block">
-            <div class="font-black text-emerald-800">📰 VOA Learning English</div>
-            <p class="text-xs text-slate-600 mt-1">中慢速美式新聞閱讀＋音檔，培養中級閱讀長篇文章的抓重點能力。</p>
-          </a>
-          <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-100 hover:border-purple-400 transition block">
-            <div class="font-black text-purple-800">📚 British Council LearnEnglish</div>
-            <p class="text-xs text-slate-600 mt-1">提供 B1/B2 級別（對應中級）的免費文法講解、閱讀與聽力測驗。</p>
-          </a>
-          <a href="https://dictionary.cambridge.org/zht/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-100 hover:border-amber-400 transition block">
-            <div class="font-black text-amber-800">📖 劍橋英漢雙解詞典</div>
-            <p class="text-xs text-slate-600 mt-1">查中級單字搭配詞（Collocations）與英美發音的最佳免費字典。</p>
-          </a>
-          <a href="https://tw.voicetube.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-100 hover:border-rose-400 transition block">
-            <div class="font-black text-rose-800">🎬 VoiceTube 看影片學英文</div>
-            <p class="text-xs text-slate-600 mt-1">篩選「中級」影片搭配中英雙字幕，練習真實情境聽力與口說語調。</p>
-          </a>
-          <a href="https://test-english.com/" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-cyan-50 border-2 border-cyan-100 hover:border-cyan-400 transition block">
-            <div class="font-black text-cyan-800">📝 Test-English 分級線上測驗</div>
-            <p class="text-xs text-slate-600 mt-1">LTTC 推薦！提供 A1–B2 文法、聽力、閱讀線上測驗與詳細解析。</p>
-          </a>
-          <a href="https://linguapress.com/inter.htm" target="_blank" rel="noopener" class="p-4 rounded-2xl bg-teal-50 border-2 border-teal-100 hover:border-teal-400 transition block">
-            <div class="font-black text-teal-800">📰 Linguapress 中級閱讀</div>
-            <p class="text-xs text-slate-600 mt-1">LTTC 推薦！多元主題中級閱讀文本，附單字釋義與問題討論。</p>
-          </a>
-        </div>
+        <h2 class="font-black text-xl text-purple-800 mb-1">🗺️ GEPT 初級 12 週冒險地圖</h2>
+        <p class="text-xs sm:text-sm text-gray-500 font-medium mb-4">每天 20–30 分鐘，穩穩完成 12 週初級聽讀基礎！</p>
+        <div id="map-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
     <!-- TAB: REWARDS -->
     <section id="tab-rewards" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="font-black text-xl text-indigo-800">🎁 金幣兌換獎勵</h2>
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-black text-xl text-purple-800">🎁 金幣兌換獎勵</h2>
           <span class="font-black text-amber-600 bg-amber-100 px-3 py-1 rounded-full text-sm">持有：<span id="shop-coins">0</span> 🪙</span>
         </div>
         <div id="reward-list" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- TAB: BACKUP -->
-    <section id="tab-backup" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <h3 class="font-black text-lg text-slate-900 mb-1">資料備份與跨裝置還原</h3>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4">學習進度、金幣與錯題紀錄會自動保存在當前瀏覽器，也可透過 JSON 檔手動轉移到手機或 iPad。</p>
-        <div class="flex flex-wrap gap-3">
-          <button id="btn-export-json" type="button" class="flex items-center gap-2 py-2.5 px-5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold btn-candy text-sm">
-            <span>↓</span> 匯出備份 (JSON)
-          </button>
-          <label class="flex items-center gap-2 py-2.5 px-5 rounded-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-800 font-bold btn-candy text-sm cursor-pointer">
-            <span>↑</span> 匯入還原
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
-          </label>
+        <div class="pt-4 border-t-2 border-dashed border-pink-100 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+            <span>📜 兌換紀錄</span>
+            <span id="history-count">共 0 筆</span>
+          </div>
+          <div id="redeem-history-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Nav -->
+  <!-- Mobile Bottom Nav -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-3">
     <div class="glass-card rounded-3xl flex justify-around py-2 px-1">
-      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-2 py-1 text-indigo-600 font-bold text-[11px]"><span class="text-lg">🏰</span>挑戰</button>
-      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-500 font-bold text-[11px]"><span class="text-lg">📚</span>書庫</button>
-      <button data-tab="plan" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-500 font-bold text-[11px]"><span class="text-lg">🗺️</span>計畫</button>
-      <button data-tab="resources" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-500 font-bold text-[11px]"><span class="text-lg">🌐</span>資源</button>
-      <button data-tab="rewards" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-500 font-bold text-[11px]"><span class="text-lg">🎁</span>兌換</button>
-      <button data-tab="backup" class="nav-m-btn flex flex-col items-center px-2 py-1 text-slate-500 font-bold text-[11px]"><span class="text-lg">💾</span>備份</button>
+      <button data-tab="home" class="nav-m-btn flex flex-col items-center px-3 py-1 text-pink-600 font-bold text-[11px]"><span class="text-lg">🏰</span>冒險</button>
+      <button data-tab="library" class="nav-m-btn flex flex-col items-center px-3 py-1 text-gray-500 font-bold text-[11px]"><span class="text-lg">📚</span>書庫</button>
+      <button data-tab="map" class="nav-m-btn flex flex-col items-center px-3 py-1 text-gray-500 font-bold text-[11px]"><span class="text-lg">🗺️</span>地圖</button>
+      <button data-tab="rewards" class="nav-m-btn flex flex-col items-center px-3 py-1 text-gray-500 font-bold text-[11px]"><span class="text-lg">🎁</span>兌換</button>
     </div>
   </nav>
 
-  <!-- Floating Back to Top Button -->
-  <button id="btn-float-top" type="button" title="返回最上方" class="fixed right-4 bottom-20 md:bottom-6 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-blue-500 text-white shadow-xl flex items-center justify-center text-lg font-black btn-candy border-2 border-white">
-    ⬆️
-  </button>
-
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const INTERMEDIATE_UNITS = {
-    t_academic: {
-      label: '🎓 學術與思考',
-      title: '主題 1：學術研究、邏輯與思考',
-      subtitle: '中級閱讀與聽力高頻學術字彙（GEPT_Intermediate.pdf）',
+  const WEEK1 = {
+    day1: {
+      label: 'Day 1',
+      title: 'Day 1：認識新朋友與打招呼',
+      subtitle: 'GEPT 初級核心單字、be 動詞與日常自我介紹',
       vocab: [
-        { en: 'abstract', pos: 'adj./n.', zh: '抽象的；摘要', lv: '中級 L6' },
-        { en: 'academic', pos: 'adj.', zh: '學術的、學業的', lv: '中級 L5' },
-        { en: 'accurate', pos: 'adj.', zh: '正確的、精準的', lv: '中級 L6' },
-        { en: 'acquire', pos: 'v.', zh: '獲得、購得', lv: '中級 L2' },
-        { en: 'apparent', pos: 'adj.', zh: '顯然的、明顯的', lv: '中級 L4' },
-        { en: 'approach', pos: 'n./v.', zh: '方法；接近、著手處理', lv: '中級 L1' },
-        { en: 'aspect', pos: 'n.', zh: '方面、層面', lv: '中級 L2' },
-        { en: 'clarify', pos: 'v.', zh: '闡明、澄清', lv: '中級 L8' },
-        { en: 'complex', pos: 'adj.', zh: '複雜的、難懂的', lv: '中級 L2' },
-        { en: 'concentrate', pos: 'v.', zh: '專心、集中', lv: '中級 L4' },
-        { en: 'concept', pos: 'n.', zh: '概念', lv: '中級 L1' },
-        { en: 'conclude', pos: 'v.', zh: '作出結論、結束', lv: '中級 L2' },
-        { en: 'context', pos: 'n.', zh: '語境、上下文', lv: '中級 L1' },
-        { en: 'demonstrate', pos: 'v.', zh: '證明、示範', lv: '中級 L3' },
-        { en: 'fundamental', pos: 'adj.', zh: '根本的、基礎的', lv: '中級 L5' },
-        { en: 'identify', pos: 'v.', zh: '確認、認出', lv: '中級 L1' },
-        { en: 'imply', pos: 'v.', zh: '暗指、意味', lv: '中級 L3' },
-        { en: 'infer', pos: 'v.', zh: '推論', lv: '中級 L7' },
-        { en: 'significant', pos: 'adj.', zh: '顯著的、重大的', lv: '中級 L1' },
-        { en: 'theory', pos: 'n.', zh: '學說、理論', lv: '中級 L1' }
+        { en: 'student', zh: '學生', ex: 'I am a student in Taipei.', icon: '🎒' },
+        { en: 'teacher', zh: '老師', ex: 'Ms. Lin is our English teacher.', icon: '👩‍🏫' },
+        { en: 'friend', zh: '朋友', ex: 'Amy is my best friend.', icon: '🤝' },
+        { en: 'morning', zh: '早上', ex: 'Good morning, everyone!', icon: '🌅' },
+        { en: 'school', zh: '學校', ex: 'We walk to school together.', icon: '🏫' },
+        { en: 'happy', zh: '開心的', ex: 'They are very happy today.', icon: '😊' }
       ],
+      grammarTitle: 'be 動詞（am / is / are）的用法',
+      grammarTip: 'I 搭配 am；he / she / it 與單數名詞搭配 is；you / we / they 搭配 are。',
       grammar: [
-        { q: 'The research revealed a ___ increase in online learning.', options: ['significant', 'temporary', 'reluctant'], ans: 'significant', hint: 'a significant increase = 顯著的增加' },
-        { q: 'The new system will ___ students to access materials easily.', options: ['enable', 'abandon', 'accuse'], ans: 'enable', hint: 'enable sb to V = 使某人能夠做某事' },
-        { q: 'Please choose an ___ time for the meeting.', options: ['appropriate', 'annual', 'absolute'], ans: 'appropriate', hint: '合適的時間 = appropriate time' }
+        { q: 'I ___ a junior high school student.', options: ['am', 'is', 'are', 'be'], ans: 'am', hint: '主詞是 I，搭配 am。' },
+        { q: 'My friends ___ very kind to me.', options: ['are', 'is', 'am', 'be'], ans: 'are', hint: 'My friends 是複數，搭配 are。' },
+        { q: '___ Mr. Wang your math teacher?', options: ['Is', 'Are', 'Am', 'Do'], ans: 'Is', hint: 'Mr. Wang 是單數，問句用 Is。' }
       ],
-      readingTitle: 'Preparing for GEPT Intermediate',
-      story: 'Acquiring strong academic vocabulary is essential for passing the GEPT Intermediate exam. By adopting an effective approach and maintaining a positive attitude, students can accomplish their goals within four months. Adequate daily practice helps learners adapt to complex reading passages and accurate listening comprehension.',
+      readingTitle: 'A New Student at School',
+      story: 'Good morning! My name is Kevin. I am twelve years old and I am a new student at Happy Junior High School. My teacher, Ms. Chen, is very nice. After class, I play basketball with my new friend, Tom. I am so happy to study here.',
       questions: [
-        { q: 'What is essential for passing the GEPT Intermediate exam according to the passage?', options: ['(A) Acquiring strong academic vocabulary and daily practice.', '(B) Skipping daily practice and resting every weekday.', '(C) Memorizing only one random word each week.', '(D) Ignoring listening comprehension completely.'], ans: '(A) Acquiring strong academic vocabulary and daily practice.' }
+        { q: 'How old is Kevin?', options: ['Ten years old.', 'Eleven years old.', 'Twelve years old.', 'Thirteen years old.'], ans: 'Twelve years old.' },
+        { q: 'What does Kevin do after class?', options: ['He goes home right away.', 'He plays basketball with Tom.', 'He reads a comic book.', 'He cleans the classroom.'], ans: 'He plays basketball with Tom.' }
       ],
       listening: [
-        { q: 'How long does the suggested study plan take?', options: ['(A) Two weeks.', '(B) Four months.', '(C) One full year.', '(D) Three days.'], ans: '(B) Four months.' }
+        { say: 'Good morning! My name is Kevin, and Ms. Chen is my English teacher.', q: 'Who is Ms. Chen?', options: ['Kevin’s mother.', 'Kevin’s classmate.', 'Kevin’s English teacher.', 'Kevin’s sister.'], ans: 'Kevin’s English teacher.' },
+        { say: 'I am twelve years old and I study at Happy Junior High School.', q: 'Which school does Kevin go to?', options: ['Sunny Elementary School.', 'Happy Junior High School.', 'Taipei High School.', 'Green Park School.'], ans: 'Happy Junior High School.' },
+        { say: 'After class, I play basketball with my new friend, Tom.', q: 'Who does Kevin play basketball with?', options: ['His brother.', 'Ms. Chen.', 'Tom.', 'His father.'], ans: 'Tom.' }
       ]
     },
-    t_society: {
-      label: '🏛️ 社會與商業',
-      title: '主題 2：社會制度、商業與職場',
-      subtitle: '中級新聞與商務情境常用字彙（GEPT_Intermediate.pdf）',
+    day2: {
+      label: 'Day 2',
+      title: 'Day 2：我的家人與日常作息',
+      subtitle: '家庭成員單字與一般動詞現在簡單式',
       vocab: [
-        { en: 'annual', pos: 'adj.', zh: '每年的、一年一次的', lv: '中級 L4' },
-        { en: 'assign', pos: 'v.', zh: '指派、分配', lv: '中級 L6' },
-        { en: 'authority', pos: 'n.', zh: '權力、官方', lv: '中級 L1' },
-        { en: 'benefit', pos: 'n./v.', zh: '利益、好處；使受惠', lv: '中級 L1' },
-        { en: 'beneficial', pos: 'adj.', zh: '有利的、有助的', lv: '中級 L1' },
-        { en: 'colleague', pos: 'n.', zh: '同事', lv: '中級 L10' },
-        { en: 'commit', pos: 'v.', zh: '承諾、致力於', lv: '中級 L4' },
-        { en: 'community', pos: 'n.', zh: '社區、團體', lv: '中級 L2' },
-        { en: 'conference', pos: 'n.', zh: '會議、研討會', lv: '中級 L4' },
-        { en: 'cooperate', pos: 'v.', zh: '合作、配合', lv: '中級 L6' },
-        { en: 'guarantee', pos: 'v./n.', zh: '保證、擔保', lv: '中級 L7' },
-        { en: 'implement', pos: 'v.', zh: '實施、執行', lv: '中級 L4' },
-        { en: 'invest', pos: 'v.', zh: '投資、投入時間', lv: '中級 L2' },
-        { en: 'strategy', pos: 'n.', zh: '策略、戰略', lv: '中級 L2' }
+        { en: 'breakfast', zh: '早餐', ex: 'I have breakfast at seven.', icon: '🍳' },
+        { en: 'family', zh: '家庭、家人', ex: 'I love my family.', icon: '👨‍👩‍👧‍👦' },
+        { en: 'kitchen', zh: '廚房', ex: 'Mom is cooking in the kitchen.', icon: '🍽️' },
+        { en: 'dinner', zh: '晚餐', ex: 'We eat dinner together at six.', icon: '🍲' },
+        { en: 'read', zh: '閱讀', ex: 'Dad likes to read the newspaper.', icon: '📖' },
+        { en: 'early', zh: '早地', ex: 'She gets up early every day.', icon: '⏰' }
       ],
+      grammarTitle: '現在簡單式與助動詞（do / does）',
+      grammarTip: '第三人稱單數（he / she / it）動詞要加 s / es；問句與否定句用 does / doesn’t。',
       grammar: [
-        { q: 'Regular exercise is very ___ to your health.', options: ['beneficial', 'abnormal', 'absent'], ans: 'beneficial', hint: 'be beneficial to = 對…有益處' },
-        { q: 'The team consists ___ five experienced colleagues.', options: ['of', 'in', 'at'], ans: 'of', hint: 'consist of = 由…組成。' }
+        { q: 'She ___ up at six thirty every morning.', options: ['gets', 'get', 'getting', 'got'], ans: 'gets', hint: 'She 是三單，動詞要加 s。' },
+        { q: '___ your brother like milk?', options: ['Does', 'Do', 'Is', 'Are'], ans: 'Does', hint: 'your brother 是單數，搭配 Does。' }
       ],
-      readingTitle: 'Teamwork in Modern Communities',
-      story: 'In contemporary society, people often face complex challenges that require everyone to cooperate. When colleagues communicate clearly and concentrate on shared concepts, they can demonstrate remarkable progress and contribute to the community.',
+      readingTitle: 'A Busy Morning at Home',
+      story: 'Every morning, Anna gets up early at 6:30. Her mother is in the kitchen making breakfast. Anna eats toast and drinks warm milk. After breakfast, her father drives her to school. In the evening, the whole family eats dinner together and talks about their day.',
       questions: [
-        { q: 'What helps colleagues make remarkable progress?', options: ['(A) Communicating clearly and concentrating on shared concepts.', '(B) Working completely alone without speaking.', '(C) Ignoring challenges until they disappear.', '(D) Avoiding teamwork in the community.'], ans: '(A) Communicating clearly and concentrating on shared concepts.' }
+        { q: 'What time does Anna get up?', options: ['At 6:00 a.m.', 'At 6:30 a.m.', 'At 7:00 a.m.', 'At 7:30 a.m.'], ans: 'At 6:30 a.m.' },
+        { q: 'How does Anna go to school?', options: ['On foot.', 'By bus.', 'By bike.', 'By car with her father.'], ans: 'By car with her father.' }
       ],
       listening: [
-        { q: 'Why must people cooperate in contemporary society?', options: ['(A) Because they often face complex challenges together.', '(B) Because working alone is always faster.', '(C) Because conferences are canceled every year.', '(D) Because communities do not need progress.'], ans: '(A) Because they often face complex challenges together.' }
+        { say: 'In the evening, the whole family eats dinner together at six.', q: 'When does the family eat dinner?', options: ['At five.', 'At six.', 'At seven.', 'At eight.'], ans: 'At six.' },
+        { say: 'Anna eats toast and drinks warm milk for breakfast.', q: 'What does Anna drink for breakfast?', options: ['Orange juice.', 'Cold water.', 'Warm milk.', 'Green tea.'], ans: 'Warm milk.' },
+        { say: 'Her mother is cooking breakfast in the kitchen right now.', q: 'Where is Anna’s mother?', options: ['In the bedroom.', 'In the kitchen.', 'At the park.', 'In the living room.'], ans: 'In the kitchen.' }
       ]
     },
-    t_tech_env: {
-      label: '🌍 科技與環境',
-      title: '主題 3：科技、結構與環境變化',
-      subtitle: '中級科普、環保與變化類字彙（GEPT_Intermediate.pdf）',
+    day3: {
+      label: 'Day 3',
+      title: 'Day 3：喜歡的食物與點餐對話',
+      subtitle: '食物名稱與可數／不可數名詞練習',
       vocab: [
-        { en: 'adapt', pos: 'v.', zh: '(使)適應、改編', lv: '中級 L7' },
-        { en: 'alternative', pos: 'n./adj.', zh: '可替代的選擇', lv: '中級 L3' },
-        { en: 'capacity', pos: 'n.', zh: '容量、辦事能力', lv: '中級 L5' },
-        { en: 'constant', pos: 'adj.', zh: '連續不斷的、固定的', lv: '中級 L3' },
-        { en: 'consume', pos: 'v.', zh: '消耗、花費、吃喝', lv: '中級 L2' },
-        { en: 'flexible', pos: 'adj.', zh: '有彈性的', lv: '中級 L6' },
-        { en: 'impact', pos: 'n./v.', zh: '衝擊；對…產生影響', lv: '中級 L2' },
-        { en: 'inevitable', pos: 'adj.', zh: '不可避免的', lv: '中級 L8' },
-        { en: 'recover', pos: 'v.', zh: '恢復、康復', lv: '中級 L6' },
-        { en: 'sufficient', pos: 'adj.', zh: '充足的、足夠的', lv: '中級 L3' },
-        { en: 'transform', pos: 'v.', zh: '改變、改造', lv: '中級 L6' }
+        { en: 'hamburger', zh: '漢堡', ex: 'I would like a hamburger.', icon: '🍔' },
+        { en: 'juice', zh: '果汁', ex: 'A glass of orange juice, please.', icon: '🧃' },
+        { en: 'delicious', zh: '美味的', ex: 'The soup is very delicious.', icon: '😋' },
+        { en: 'hungry', zh: '餓的', ex: 'I am hungry after school.', icon: '🤤' },
+        { en: 'table', zh: '桌子', ex: 'There is a book on the table.', icon: '🪑' },
+        { en: 'menu', zh: '菜單', ex: 'May I look at the menu?', icon: '📋' }
       ],
+      grammarTitle: '點餐常用句型（Would you like...?）',
+      grammarTip: '詢問對方想要什麼用 Would you like...?，禮貌回答用 Yes, please. / No, thank you.',
       grammar: [
-        { q: 'Technology has a huge ___ on global communication.', options: ['impact', 'formula', 'foundation'], ans: 'impact', hint: 'have an impact on = 對…產生影響' },
-        { q: '___ the heavy rain, the outdoor concert continued.', options: ['Despite', 'Although', 'Because'], ans: 'Despite', hint: 'Despite 後面接名詞片語（the heavy rain）。' }
+        { q: 'Would you like ___ orange juice?', options: ['some', 'a', 'an', 'many'], ans: 'some', hint: 'juice 是不可數名詞，搭配 some。' },
+        { q: 'How ___ hamburgers do you want?', options: ['many', 'much', 'long', 'old'], ans: 'many', hint: 'hamburgers 是可數複數，用 How many。' }
       ],
-      readingTitle: 'Investing in Global Skills',
-      story: 'Investing time in language learning guarantees long-term benefits. A flexible study schedule helps participants stay motivated and maintain steady progress while preparing for intermediate exams.',
+      readingTitle: 'Lunch at the Cozy Cafe',
+      story: 'It is twelve o’clock and Sam is very hungry. He walks into a cozy cafe near the park. He looks at the menu and orders a hamburger and a glass of apple juice. The food is fresh and delicious. After lunch, he feels full and happy.',
       questions: [
-        { q: 'What helps participants stay motivated?', options: ['(A) A flexible study schedule.', '(B) Ignoring grammar rules.', '(C) Sleeping through every class.', '(D) Stopping all practice.'], ans: '(A) A flexible study schedule.' }
+        { q: 'Where is the cozy cafe?', options: ['Near the park.', 'Inside the school.', 'Next to the airport.', 'Behind the library.'], ans: 'Near the park.' },
+        { q: 'What does Sam drink for lunch?', options: ['Milk.', 'Cola.', 'Apple juice.', 'Green tea.'], ans: 'Apple juice.' }
       ],
       listening: [
-        { q: 'What does investing time in language learning guarantee?', options: ['(A) Long-term benefits.', '(B) Immediate exhaustion.', '(C) Higher tuition costs.', '(D) Shorter vacations.'], ans: '(A) Long-term benefits.' }
-      ]
-    },
-    t_life_action: {
-      label: '🧭 生活與行動',
-      title: '主題 4：日常互動、態度與行動',
-      subtitle: '中級對話、敘事與人物態度字彙（GEPT_Intermediate.pdf）',
-      vocab: [
-        { en: 'accomplish', pos: 'v.', zh: '完成、實現', lv: '中級' },
-        { en: 'adequate', pos: 'adj.', zh: '足夠的、合格的', lv: '中級 L4' },
-        { en: 'appropriate', pos: 'adj.', zh: '合適的、恰當的', lv: '中級 L2' },
-        { en: 'attitude', pos: 'n.', zh: '態度', lv: '中級 L4' },
-        { en: 'capable', pos: 'adj.', zh: '有能力的', lv: '中級 L6' },
-        { en: 'challenge', pos: 'n./v.', zh: '挑戰', lv: '中級 L5' },
-        { en: 'convince', pos: 'v.', zh: '使相信、說服', lv: '中級 L10' },
-        { en: 'maintain', pos: 'v.', zh: '維持、保養', lv: '中級 L2' },
-        { en: 'motivate', pos: 'v.', zh: '激發、給…動機', lv: '中級 L6' },
-        { en: 'reluctant', pos: 'adj.', zh: '不情願的', lv: '中級 L10' },
-        { en: 'resolve', pos: 'v.', zh: '解決、決心', lv: '中級 L4' }
-      ],
-      grammar: [
-        { q: 'To improve quickly, you should ___ at least 40 minutes every day.', options: ['invest', 'infer', 'imply'], ans: 'invest', hint: 'invest time = 投入時間' },
-        { q: 'She was ___ to leave her hometown because she loved her friends there.', options: ['reluctant', 'adequate', 'initial'], ans: 'reluctant', hint: 'reluctant to V = 不情願做某事' }
-      ],
-      readingTitle: 'Final Sprint Strategy',
-      story: 'During the final month, review your summary notes and rely on reliable free online resources. Having a clear schedule and sufficient rest will transform your confidence and bring significant results on exam day.',
-      questions: [
-        { q: 'What will transform your confidence on exam day?', options: ['(A) A clear schedule and sufficient rest.', '(B) Staying up all night before the test.', '(C) Forgetting to review summary notes.', '(D) Skipping breakfast completely.'], ans: '(A) A clear schedule and sufficient rest.' }
-      ],
-      listening: [
-        { q: 'What should learners rely on during the final month?', options: ['(A) Summary notes and reliable free online resources.', '(B) Unverified rumors about the exam.', '(C) Only brand-new textbooks.', '(D) Last-minute guessing.'], ans: '(A) Summary notes and reliable free online resources.' }
+        { say: 'May I have a hamburger and a glass of apple juice, please?', q: 'What does the speaker order?', options: ['Pizza and tea.', 'A hamburger and apple juice.', 'Noodles and water.', 'Soup and milk.'], ans: 'A hamburger and apple juice.' },
+        { say: 'It is twelve o’clock and Sam is very hungry.', q: 'How does Sam feel at twelve o’clock?', options: ['Very sleepy.', 'Very angry.', 'Very hungry.', 'Very cold.'], ans: 'Very hungry.' },
+        { say: 'The food at the cafe is fresh and delicious, so Sam feels full and happy.', q: 'How does Sam feel after lunch?', options: ['Full and happy.', 'Tired and sad.', 'Still hungry.', 'Bored and thirsty.'], ans: 'Full and happy.' }
       ]
     }
   };
 
-  const STORAGE_KEY = 'gept_intermediate_v1';
-  const EMAIL_KEY = 'gept_intermediate_bound_email';
-  const NAME_KEY = 'gept_intermediate_student_name';
-  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzoxY8wIScwDCcWBTWF7KFTQ3M0wa4DNhNCmHzkBqPg4br598sOSn6JMOBw7upXREZfSQ/exec';
-
-  const SRS_INTERVALS = [
-    { label: '重來', sub: '1 分鐘後', ms: 60 * 1000, cls: 'from-rose-500 to-pink-600' },
-    { label: '困難', sub: '5 分鐘後', ms: 5 * 60 * 1000, cls: 'from-orange-400 to-orange-600' },
-    { label: '有點印象', sub: '1 天後', ms: 24 * 60 * 60 * 1000, cls: 'from-amber-400 to-yellow-500' },
-    { label: '模糊', sub: '3 天後', ms: 3 * 24 * 60 * 60 * 1000, cls: 'from-emerald-400 to-green-600' },
-    { label: '清楚', sub: '7 天後', ms: 7 * 24 * 60 * 60 * 1000, cls: 'from-sky-400 to-blue-600' },
-    { label: '熟記', sub: '14 天後', ms: 14 * 24 * 60 * 60 * 1000, cls: 'from-violet-500 to-purple-600' }
+  const WEEKS_12 = [
+    { w: 1, topic: '打招呼・家庭・食物', grammar: 'be動詞 / 現在簡單式', task: '每天完成 1 組今日任務', unlocked: true },
+    { w: 2, topic: '學校生活與時間', grammar: 'What time / 介系詞 at, on, in', task: '完成 50 個初級單字', unlocked: false },
+    { w: 3, topic: '興趣與休閒活動', grammar: 'like + V-ing / can 句型', task: '聽力正確率達 80%', unlocked: false },
+    { w: 4, topic: '天氣與季節變化', grammar: '現在進行式', task: '複習第 1–3 週錯題', unlocked: false },
+    { w: 5, topic: '交通工具與問路', grammar: 'by + 交通工具 / 祈使句', task: '閱讀短文練習', unlocked: false },
+    { w: 6, topic: '購物與價格詢問', grammar: 'How much / How many', task: '完成階段小測驗', unlocked: false }
   ];
 
-  const PLAN_16_WEEKS = [
-    { m: 'Month 1', w: 'Week 1–4', title: '核心字彙與基礎打底', desc: '主題 1「學術與思考」＋ 每日任務 1 組' },
-    { m: 'Month 2', w: 'Week 5–8', title: '社會商業與句型突破', desc: '主題 2「社會與商業」＋ 智慧翻卡記憶曲線' },
-    { m: 'Month 3', w: 'Week 9–12', title: '科技環境與聽讀強化', desc: '主題 3「科技與環境」＋ 四選一聽讀測驗' },
-    { m: 'Month 4', w: 'Week 13–16', title: '生活實戰與全真衝刺', desc: '主題 4「生活與行動」＋ 免費資源模擬考' }
-  ];
-
+  const AVATARS = ['🦄', '🐶', '🐱', '🐰', '🐼', '🦊', '🐻', '⭐'];
   const DEFAULT_REWARDS = [
-    { id: 'ir1', name: '休息 30 分鐘追劇 / 玩遊戲', coinCost: 40 },
-    { id: 'ir2', name: '喝一杯手搖飲或咖啡', coinCost: 80 },
-    { id: 'ir3', name: '週末吃一頓喜歡的大餐', coinCost: 150 }
+    { id: 'r1', name: '看喜歡的卡通 20 分鐘', coinCost: 20 },
+    { id: 'r2', name: '吃一個小點心或冰淇淋', coinCost: 50 },
+    { id: 'r3', name: '週末去公園玩 1 小時', coinCost: 100 }
   ];
 
-  let boundEmail = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
-  let studentName = (localStorage.getItem(NAME_KEY) || '').trim();
-  let currentUnit = 't_academic';
+  const STORAGE_KEY = 'gept_junior_v1';
+  const EMAIL_STORAGE_KEY = 'gept_junior_bound_email';
+
+  let boundEmail = (localStorage.getItem(EMAIL_STORAGE_KEY) || '').trim().toLowerCase();
+  let currentDay = 'day1';
   let currentStage = 'vocab';
   let vocabMode = 'cards';
   let slowSpeech = false;
-  let syncTimer = null;
+  let comboCount = 0;
 
-  function getActiveStorageKey() {
-    const email = (localStorage.getItem(EMAIL_KEY) || '').trim().toLowerCase();
-    return email ? `${STORAGE_KEY}__${email}` : STORAGE_KEY;
+  function getActiveKey() {
+    return boundEmail ? `${STORAGE_KEY}__${boundEmail}` : STORAGE_KEY;
   }
 
-  function defaultState() {
+  function createDefaultState() {
     return {
-      studentName: '',
+      avatar: '🦄',
       coins: 0,
       streak: 1,
-      learned: {},
+      stageProgress: {},
       mistakes: [],
-      srs: {},
       dailyLog: {},
       missionSet: 1,
       missionDone: {},
       libQueue: { current: null, next: null },
       libraryRewarded: {},
-      rewards: DEFAULT_REWARDS.map(r => ({ ...r }))
+      rewards: DEFAULT_REWARDS.map(r => ({ ...r })),
+      redeemHistory: []
     };
   }
 
   function loadState(customKey = null) {
     try {
-      const raw = localStorage.getItem(customKey || getActiveStorageKey());
+      const raw = localStorage.getItem(customKey || getActiveKey());
       if (raw) {
         const p = JSON.parse(raw);
         return {
-          ...defaultState(),
+          ...createDefaultState(),
           ...p,
           coins: typeof p.coins === 'number' ? p.coins : 0,
-          learned: p.learned || {},
+          stageProgress: p.stageProgress || {},
           mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
-          srs: p.srs || {},
           dailyLog: p.dailyLog || {},
           missionSet: typeof p.missionSet === 'number' ? p.missionSet : 1,
           missionDone: p.missionDone || {},
-          libQueue: p.libQueue || { current: null, next: null },
-          libraryRewarded: p.libraryRewarded || {},
-          rewards: Array.isArray(p.rewards) ? p.rewards : DEFAULT_REWARDS.map(r => ({ ...r }))
+          rewards: Array.isArray(p.rewards) ? p.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
+          redeemHistory: Array.isArray(p.redeemHistory) ? p.redeemHistory : []
         };
       }
     } catch (e) {}
-    return defaultState();
+    return createDefaultState();
   }
 
   let state = loadState();
 
-  async function syncToCloud() {
-    if (!CLOUD_API_URL || !boundEmail) return;
-    try {
-      await fetch(CLOUD_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ email: boundEmail, name: studentName, coins: state.coins || 0, state })
-      });
-    } catch (e) {}
-  }
-
-  async function loadFromCloud(email) {
-    if (!CLOUD_API_URL || !email) return null;
-    try {
-      const res = await fetch(`${CLOUD_API_URL}?email=${encodeURIComponent(email)}`);
-      const data = await res.json();
-      if (data && data.ok && data.found && data.state) {
-        return { name: data.name || '', state: JSON.parse(data.state) };
-      }
-    } catch (e) {}
-    return null;
-  }
-
   function saveState() {
     try {
-      localStorage.setItem(getActiveStorageKey(), JSON.stringify(state));
+      localStorage.setItem(getActiveKey(), JSON.stringify(state));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
     updateHeader();
-    if (CLOUD_API_URL && boundEmail) {
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(syncToCloud, 800);
+  }
+
+  function getDayProg(day = currentDay) {
+    if (!state.stageProgress[day]) {
+      state.stageProgress[day] = { vocabCards: [], vocabListen: [], vocabSpell: [], vocabQuiz: [], grammar: [], reading: [], listening: [] };
     }
+    if (!Array.isArray(state.stageProgress[day].vocabQuiz)) state.stageProgress[day].vocabQuiz = [];
+    return state.stageProgress[day];
+  }
+
+  function getDayWrong(day = currentDay) {
+    if (!state.stageWrong) state.stageWrong = {};
+    if (!state.stageWrong[day]) state.stageWrong[day] = [];
+    return state.stageWrong[day];
   }
 
   let toastTimer = null;
@@ -662,6 +549,27 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
   }
 
+  function playTone(type = 'click') {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.connect(g); g.connect(ctx.destination);
+      const now = ctx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now + 0.08);
+        g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25); osc.start(now); osc.stop(now + 0.25);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+        g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2); osc.start(now); osc.stop(now + 0.2);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(560, now);
+        g.gain.setValueAtTime(0.04, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06); osc.start(now); osc.stop(now + 0.06);
+      }
+    } catch (e) {}
+  }
+
   function stopSpeech() {
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
@@ -672,9 +580,19 @@ document.addEventListener('DOMContentLoaded', () => {
       stopSpeech();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = slowSpeech ? 0.68 : 0.94;
+      u.rate = slowSpeech ? 0.65 : 0.92;
       window.speechSynthesis.speak(u);
     } catch (e) {}
+  }
+
+  function updateCombo(ok) {
+    const b = document.getElementById('combo-badge');
+    if (ok) {
+      comboCount++;
+      if (comboCount >= 2) { document.getElementById('combo-count').textContent = comboCount; b.classList.remove('hidden'); b.classList.add('flex'); }
+    } else {
+      comboCount = 0; b.classList.add('hidden'); b.classList.remove('flex');
+    }
   }
 
   function getTodayKey() {
@@ -692,10 +610,10 @@ document.addEventListener('DOMContentLoaded', () => {
     titleEl.textContent = `今日任務：${today}（第 ${state.missionSet || 1} 組）`;
 
     const tasks = [
-      { id: 'vocab', icon: '📘', label: '單字' },
-      { id: 'grammar', icon: '🖋️', label: '文法' },
-      { id: 'reading', icon: '📰', label: '閱讀' },
-      { id: 'listening', icon: '🎧', label: '聽力' }
+      { id: 'vocab', icon: '📘', label: '單字', targetStage: 'vocab' },
+      { id: 'grammar', icon: '🖋️', label: '文法', targetStage: 'grammar' },
+      { id: 'reading', icon: '📰', label: '閱讀', targetStage: 'reading' },
+      { id: 'listening', icon: '🎧', label: '聽力', targetStage: 'listening' }
     ];
     pillsEl.innerHTML = '';
     tasks.forEach(t => {
@@ -706,20 +624,26 @@ document.addEventListener('DOMContentLoaded', () => {
         done ? 'bg-emerald-950/70 border-emerald-400 text-emerald-300' : 'bg-slate-800/80 border-slate-600 text-slate-200 hover:border-amber-400'
       }`;
       btn.innerHTML = `<span class="flex items-center gap-1.5"><span>${t.icon}</span><span>${t.label}</span></span><span class="text-[11px] font-black">${done ? '✅ 完成' : '未完成'}</span>`;
-      btn.addEventListener('click', () => markDailyTaskDone(t.id, true));
+      btn.addEventListener('click', () => {
+        if (done) {
+          showToast(`「${t.label}」任務已完成！`, '✅');
+        } else {
+          currentStage = t.targetStage;
+          updateDayUI();
+          renderStage();
+          const el = document.getElementById('stage-content');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(`請實際完成「${t.label}」練習，系統才會自動打勾喔！`, '🎯');
+        }
+      });
       pillsEl.appendChild(btn);
     });
   }
 
-  function markDailyTaskDone(taskId, manualToggle = false) {
+  function markDailyTaskDone(taskId) {
     if (!state.missionDone) state.missionDone = {};
     if (!state.dailyLog) state.dailyLog = {};
-    if (manualToggle && state.missionDone[taskId]) {
-      delete state.missionDone[taskId];
-      saveState();
-      renderDailyMission();
-      return;
-    }
+    if (state.missionDone[taskId]) return;
     state.missionDone[taskId] = true;
     const today = getTodayKey();
     const allDone = ['vocab', 'grammar', 'reading', 'listening'].every(k => state.missionDone[k]);
@@ -731,9 +655,10 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(`🎉 完成第 ${state.missionSet || 1} 組今日任務！+5 金幣並自動產生下一組`, '🏆');
       state.missionSet = (state.missionSet || 1) + 1;
       state.missionDone = {};
-      const keys = Object.keys(INTERMEDIATE_UNITS);
-      currentUnit = keys[(keys.indexOf(currentUnit) + 1) % keys.length];
-      renderUnitTabs();
+      const keys = Object.keys(WEEK1);
+      currentDay = keys[(keys.indexOf(currentDay) + 1) % keys.length];
+      renderDayTabs();
+      updateDayUI();
       renderStage();
     }
     saveState();
@@ -751,8 +676,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       listEl.innerHTML = dates.map(dk => {
         const entry = log[dk];
-        return `<div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-2">
-          <span class="font-black text-indigo-900">📅 ${dk}</span>
+        return `<div class="p-3 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-between gap-2">
+          <span class="font-black text-purple-900">📅 ${dk}</span>
           <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">完成 ${entry.sets || 1} 組${entry.lastAt ? ' · ' + entry.lastAt : ''}</span>
         </div>`;
       }).join('');
@@ -761,87 +686,80 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateHeader() {
+    document.getElementById('user-avatar').textContent = state.avatar || '🦄';
     document.getElementById('stat-coins').textContent = state.coins || 0;
     document.getElementById('shop-coins').textContent = state.coins || 0;
     document.getElementById('streak-badge').textContent = `🔥 連續 ${state.streak || 1} 天`;
-    document.getElementById('user-level-badge').textContent = Math.floor((state.coins || 0) / 60) + 1;
-    document.getElementById('email-badge-text').textContent = boundEmail ? (studentName || boundEmail.split('@')[0]).slice(0, 10) : '登入 / 綁定';
-    const u = INTERMEDIATE_UNITS[currentUnit];
-    if (u) {
-      const doneArr = (state.learned && state.learned[currentUnit]) ? state.learned[currentUnit] : [];
-      document.getElementById('unit-prog-text').textContent = `${doneArr.length}/${u.vocab.length}`;
-      document.getElementById('unit-prog-bar').style.width = `${u.vocab.length ? Math.round((doneArr.length / u.vocab.length) * 100) : 0}%`;
-    }
+    document.getElementById('user-level-badge').textContent = Math.floor((state.coins || 0) / 50) + 1;
+    document.getElementById('email-badge-text').textContent = boundEmail ? boundEmail.split('@')[0].slice(0, 10) : '登入 / 綁定';
   }
 
   function switchTab(tab) {
     stopSpeech();
-    ['home', 'library', 'plan', 'resources', 'rewards', 'backup'].forEach(id => {
+    ['home', 'library', 'map', 'rewards'].forEach(id => {
       const el = document.getElementById(`tab-${id}`);
       if (el) el.classList.toggle('hidden', id !== tab);
     });
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      const isAct = btn.dataset.tab === tab;
-      btn.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy ${isAct ? 'bg-indigo-600 text-white' : 'bg-white text-indigo-700'}`;
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      const act = b.dataset.tab === tab;
+      b.className = `nav-btn px-5 py-2.5 rounded-2xl font-bold text-sm btn-candy ${act ? 'bg-pink-500 text-white' : 'bg-white text-purple-700'}`;
     });
-    document.querySelectorAll('.nav-m-btn').forEach(btn => {
-      const isAct = btn.dataset.tab === tab;
-      btn.className = `nav-m-btn flex flex-col items-center px-2 py-1 font-bold text-[11px] ${isAct ? 'text-indigo-600' : 'text-slate-500'}`;
+    document.querySelectorAll('.nav-m-btn').forEach(b => {
+      const act = b.dataset.tab === tab;
+      b.className = `nav-m-btn flex flex-col items-center px-3 py-1 font-bold text-[11px] ${act ? 'text-pink-600' : 'text-gray-500'}`;
     });
     if (tab === 'home') renderHomeLibraryCard();
     if (tab === 'library') renderLibrary();
-    if (tab === 'plan') renderPlan();
+    if (tab === 'map') renderMap();
     if (tab === 'rewards') renderRewards();
   }
 
-  function renderUnitTabs() {
-    const wrap = document.getElementById('unit-tabs');
+  function renderDayTabs() {
+    const wrap = document.getElementById('day-tabs');
     if (!wrap) return;
     wrap.innerHTML = '';
-    Object.keys(INTERMEDIATE_UNITS).forEach(key => {
-      const u = INTERMEDIATE_UNITS[key];
-      const isAct = key === currentUnit;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-candy border-2 ${isAct ? 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white border-white shadow-md' : 'bg-white text-indigo-700 border-indigo-100'}`;
-      btn.textContent = u.label;
-      btn.addEventListener('click', () => {
-        currentUnit = key;
-        renderUnitTabs();
-        renderStage();
-      });
-      wrap.appendChild(btn);
+    Object.keys(WEEK1).forEach(k => {
+      const d = WEEK1[k];
+      const act = k === currentDay;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm btn-candy border-2 ${act ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white border-white shadow-md' : 'bg-white text-purple-700 border-pink-100'}`;
+      b.textContent = d.label;
+      b.addEventListener('click', () => { playTone('click'); currentDay = k; renderDayTabs(); updateDayUI(); renderStage(); });
+      wrap.appendChild(b);
     });
+  }
+
+  function updateDayUI() {
+    const d = WEEK1[currentDay] || WEEK1.day1;
+    const prog = getDayProg(currentDay);
+    document.getElementById('current-day-title').textContent = d.title;
+    document.getElementById('current-day-subtitle').textContent = d.subtitle;
+    document.getElementById('day-prog-text').textContent = `${prog.vocabCards.length}/${d.vocab.length}`;
+    document.getElementById('day-prog-bar').style.width = `${d.vocab.length ? Math.round((prog.vocabCards.length / d.vocab.length) * 100) : 0}%`;
+    document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('stage-active', b.dataset.stage === currentStage));
   }
 
   function renderStage() {
     stopSpeech();
-    const u = INTERMEDIATE_UNITS[currentUnit] || INTERMEDIATE_UNITS.t_academic;
-    document.getElementById('current-unit-title').textContent = u.title;
-    document.getElementById('current-unit-subtitle').textContent = u.subtitle;
-    document.querySelectorAll('.stage-btn').forEach(b => b.classList.toggle('stage-active', b.dataset.stage === currentStage));
-    updateHeader();
-
+    const d = WEEK1[currentDay] || WEEK1.day1;
+    const prog = getDayProg(currentDay);
     const box = document.getElementById('stage-content');
     if (!box) return;
     box.innerHTML = '';
-    if (!state.learned) state.learned = {};
-    if (!Array.isArray(state.learned[currentUnit])) state.learned[currentUnit] = [];
-    const doneArr = state.learned[currentUnit];
 
     if (currentStage === 'vocab') {
       const modeRow = document.createElement('div');
       modeRow.className = 'flex flex-wrap gap-2 mb-4';
       [
-        { id: 'cards', label: `🃏 翻翻卡 (${doneArr.length}/${u.vocab.length})`, cls: 'bg-indigo-600 text-white' },
-        { id: 'quiz', label: '📝 單字測驗', cls: 'bg-emerald-500 text-white' },
-        { id: 'mixed_quiz', label: '🎯 綜合測驗 (四選一)', cls: 'bg-amber-500 text-white' },
-        { id: 'spell', label: '✍️ 拼字挑戰', cls: 'bg-blue-500 text-white' },
-        { id: 'srs', label: '🧠 智慧翻卡', cls: 'bg-slate-900 text-white' }
+        { id: 'cards', label: `🃏 翻翻卡 (${prog.vocabCards.length}/${d.vocab.length})`, cls: 'bg-pink-500 text-white' },
+        { id: 'listen', label: `🎧 聽音辨字 (${prog.vocabListen.length}/${d.vocab.length})`, cls: 'bg-cyan-500 text-white' },
+        { id: 'quiz', label: `📝 綜合測驗 (${prog.vocabQuiz.length}/${d.vocab.length * 3})`, cls: 'bg-emerald-500 text-white' },
+        { id: 'spell', label: `✍️ 拼字挑戰 (${prog.vocabSpell.length}/${d.vocab.length})`, cls: 'bg-purple-500 text-white' }
       ].forEach(m => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-candy ${vocabMode === m.id ? m.cls : 'bg-slate-100 text-slate-600'}`;
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold btn-candy ${vocabMode === m.id ? m.cls : 'bg-gray-100 text-gray-600'}`;
         b.textContent = m.label;
         b.addEventListener('click', () => { vocabMode = m.id; renderStage(); });
         modeRow.appendChild(b);
@@ -851,269 +769,245 @@ document.addEventListener('DOMContentLoaded', () => {
       if (vocabMode === 'cards') {
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
-        u.vocab.forEach(w => {
-          const isDone = doneArr.includes(w.en);
+        d.vocab.forEach((w, i) => {
+          const isDone = prog.vocabCards.includes(i);
           const wrap = document.createElement('div');
-          wrap.className = 'flip-wrap h-28 cursor-pointer';
+          wrap.className = 'flip-wrap h-36 cursor-pointer';
           wrap.innerHTML = `
             <div class="flip-inner">
-              <div class="flip-front rounded-2xl bg-gradient-to-br from-indigo-50 to-blue-50 border-2 ${isDone ? 'border-emerald-300' : 'border-indigo-200'} p-3 flex flex-col items-center justify-center">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-cute font-bold text-lg text-indigo-900">${w.en}</span>
-                  ${w.lv ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-white text-indigo-600">${w.lv}</span>` : ''}
-                </div>
-                <div class="text-[11px] text-slate-500 font-bold mt-0.5">${w.pos || ''}</div>
-                <button type="button" class="btn-say mt-1.5 px-3 py-0.5 rounded-full bg-white text-indigo-600 text-[11px] font-bold border border-indigo-100">🔊 發音</button>
+              <div class="flip-front rounded-2xl bg-gradient-to-br from-pink-50 to-purple-50 border-2 ${isDone ? 'border-emerald-300' : 'border-pink-200'} p-3 flex flex-col items-center justify-center">
+                <div class="text-3xl mb-1">${w.icon}</div>
+                <div class="font-cute font-bold text-xl text-purple-900">${w.en}</div>
+                <button type="button" class="btn-say mt-1.5 px-3 py-0.5 rounded-full bg-white text-pink-600 text-xs font-bold border border-pink-100">🔊 發音</button>
               </div>
               <div class="flip-back rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 p-3 flex flex-col items-center justify-center text-center">
-                <div class="font-black text-base text-emerald-800">${w.zh}</div>
-                <div class="text-[11px] text-slate-500 mt-1">${w.en}</div>
+                <div class="font-black text-lg text-emerald-800">${w.zh}</div>
+                <div class="text-xs text-gray-600 mt-1">${w.ex}</div>
               </div>
             </div>`;
           wrap.addEventListener('click', e => {
             if (e.target.closest('button')) return;
             wrap.querySelector('.flip-inner').classList.toggle('is-flipped');
-            if (!doneArr.includes(w.en)) {
-              doneArr.push(w.en);
-              state.coins += 1;
-              if (doneArr.length >= u.vocab.length) markDailyTaskDone('vocab');
-              saveState();
+            if (!prog.vocabCards.includes(i)) {
+              prog.vocabCards.push(i); state.coins += 1; saveState(); updateDayUI();
+              if (prog.vocabCards.length >= d.vocab.length) markDailyTaskDone('vocab');
             }
           });
           wrap.querySelector('.btn-say').addEventListener('click', e => { e.stopPropagation(); speak(w.en); });
           grid.appendChild(wrap);
         });
         box.appendChild(grid);
-      } else if (vocabMode === 'quiz') {
-        u.vocab.forEach((w, i) => {
-          const others = u.vocab.filter(x => x.en !== w.en).sort(() => 0.5 - Math.random()).slice(0, 3);
+      } else if (vocabMode === 'listen') {
+        d.vocab.forEach((w, i) => {
+          const others = d.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
           const opts = [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random());
           const card = document.createElement('div');
-          card.className = 'mb-3 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200';
-          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-sm text-emerald-900">${i + 1}. <span class="font-cute text-base text-indigo-900">${w.en}</span> 的意思是？</span><button type="button" class="play-w px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 發音</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.className = 'mb-3 p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200';
+          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-sm text-cyan-900">聽音辨字第 ${i + 1} 題 ${prog.vocabListen.includes(i) ? '✅' : ''}</span><button type="button" class="play-w px-3 py-1 rounded-full bg-cyan-500 text-white text-xs font-bold btn-candy">🔊 播放</button></div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
           const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          const wrongArr = getDayWrong(currentDay);
+          const wrongKey = `vocabListen_${i}`;
           opts.forEach(o => {
             const b = document.createElement('button');
             b.type = 'button';
-            b.className = 'px-3.5 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-bold btn-candy';
+            b.className = 'px-4 py-1.5 rounded-xl bg-white border border-cyan-200 text-sm font-bold btn-candy';
             b.textContent = o;
             b.addEventListener('click', () => {
               fb.classList.remove('hidden');
               if (o === w.zh) {
-                state.coins += 1; saveState();
-                fb.textContent = '🎉 答對了！+1 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                playTone('correct'); updateCombo(true);
+                const alreadyDone = prog.vocabListen.includes(i);
+                const everWrong = wrongArr.includes(wrongKey);
+                if (!alreadyDone) prog.vocabListen.push(i);
+                if (!alreadyDone && !everWrong) {
+                  state.coins += 1;
+                  fb.textContent = '🎉 答對了！+1 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                } else if (everWrong) {
+                  fb.textContent = '✅ 答對了！（此題曾答錯，不加金幣喔）'; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+                } else {
+                  fb.textContent = '✅ 答對了！'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                }
+                saveState();
               } else {
-                fb.textContent = '再試一次！答案不正確，請重新選擇。'; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+                playTone('wrong'); updateCombo(false);
+                if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+                saveState();
+                fb.textContent = `再聽一次看看喔！正確答案是「${w.zh}」（答錯不加金幣）`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
               }
             });
             optsEl.appendChild(b);
           });
           box.appendChild(card);
         });
-      } else if (vocabMode === 'mixed_quiz') {
+      } else if (vocabMode === 'quiz') {
         const letters = ['(A)', '(B)', '(C)', '(D)'];
         const quizList = [];
-        u.vocab.forEach((w, i) => {
-          const others = u.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
-          const mode = i % 3;
-          if (mode === 0) {
-            quizList.push({
-              type: '英翻中',
-              badgeCls: 'bg-sky-100 text-sky-700',
-              q: `Which Chinese meaning best matches "${w.en}" (${w.pos || ''})?`,
-              say: w.en,
-              options: [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random()),
-              ans: w.zh
-            });
-          } else if (mode === 1) {
-            quizList.push({
-              type: '中翻英',
-              badgeCls: 'bg-indigo-100 text-indigo-700',
-              q: `Which English word means 「${w.zh}」?`,
-              say: w.en,
-              options: [w.en, ...others.map(o => o.en)].sort(() => 0.5 - Math.random()),
-              ans: w.en
-            });
-          } else {
-            quizList.push({
-              type: '句子填空',
-              badgeCls: 'bg-amber-100 text-amber-800',
-              q: `In a GEPT Intermediate reading, the word ______ (${w.zh}) is frequently used to express a key idea.`,
-              say: w.en,
-              options: [w.en, ...others.map(o => o.en)].sort(() => 0.5 - Math.random()),
-              ans: w.en
-            });
-          }
+        d.vocab.forEach((w, i) => {
+          const others = d.vocab.filter((_, idx) => idx !== i).sort(() => 0.5 - Math.random()).slice(0, 3);
+          quizList.push({
+            id: i * 3,
+            type: '英翻中',
+            badgeCls: 'bg-sky-100 text-sky-700',
+            q: `「${w.en}」的中文意思是什麼？`,
+            say: w.en,
+            options: [w.zh, ...others.map(o => o.zh)].sort(() => 0.5 - Math.random()),
+            ans: w.zh,
+            hint: `「${w.en}」的意思是「${w.zh}」。`
+          });
+          quizList.push({
+            id: i * 3 + 1,
+            type: '中翻英',
+            badgeCls: 'bg-pink-100 text-pink-700',
+            q: `「${w.zh}」的英文是哪一個？`,
+            say: w.en,
+            options: [w.en, ...others.map(o => o.en)].sort(() => 0.5 - Math.random()),
+            ans: w.en,
+            hint: `「${w.zh}」的英文是 "${w.en}"。`
+          });
+          const blankEx = (w.ex || '').replace(new RegExp(`\\b${w.en}\\b`, 'i'), '______');
+          quizList.push({
+            id: i * 3 + 2,
+            type: '句子填空',
+            badgeCls: 'bg-amber-100 text-amber-800',
+            q: blankEx || `Please choose "${w.zh}": ______`,
+            say: w.ex || w.en,
+            options: [w.en, ...others.map(o => o.en)].sort(() => 0.5 - Math.random()),
+            ans: w.en,
+            hint: `完整句子：${w.ex}`
+          });
         });
+
         quizList.forEach((qz, qi) => {
+          const isDone = prog.vocabQuiz.includes(qz.id);
           const card = document.createElement('div');
-          card.className = 'mb-3 p-4 rounded-2xl bg-amber-50/70 border border-amber-200';
+          card.className = 'mb-3 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200';
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${qz.badgeCls}">${qz.type}</span>
-                <span class="font-bold text-sm text-slate-800">${qi + 1}. ${qz.q}</span>
+                <span class="font-bold text-sm text-gray-800">${qi + 1}. ${qz.q} ${isDone ? '✅' : ''}</span>
               </div>
-              <button type="button" class="play-q px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-bold btn-candy">🔊 發音</button>
+              <button type="button" class="play-q px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 發音</button>
             </div>
             <div class="opts grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             <div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-q').addEventListener('click', () => speak(qz.say));
           const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          const wrongArr = getDayWrong(currentDay);
+          const wrongKey = `vocabQuiz_${qz.id}`;
           qz.options.forEach((o, oi) => {
             const b = document.createElement('button');
             b.type = 'button';
-            b.className = 'w-full text-left px-4 py-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-200 text-xs sm:text-sm font-bold text-slate-800 btn-candy';
+            b.className = 'w-full text-left px-4 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-900 btn-candy';
             b.textContent = `${letters[oi] || ''} ${o}`;
             b.addEventListener('click', () => {
               fb.classList.remove('hidden');
               if (o === qz.ans) {
-                state.coins += 1; saveState();
-                fb.textContent = '🎉 答對了！+1 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                playTone('correct'); updateCombo(true);
+                const alreadyDone = prog.vocabQuiz.includes(qz.id);
+                const everWrong = wrongArr.includes(wrongKey);
+                if (!alreadyDone) prog.vocabQuiz.push(qz.id);
+                if (!alreadyDone && !everWrong) {
+                  state.coins += 1;
+                  fb.textContent = `🎉 答對了！+1 🪙（${qz.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                } else if (everWrong) {
+                  fb.textContent = `✅ 答對了！（此題曾答錯，不加金幣喔）`; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+                } else {
+                  fb.textContent = `✅ 答對了！（${qz.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                }
+                if (prog.vocabQuiz.length >= quizList.length) markDailyTaskDone('vocab');
+                saveState();
               } else {
-                fb.textContent = '再試一次！答案不正確，請重新選擇。'; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+                playTone('wrong'); updateCombo(false);
+                if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+                if (!state.mistakes.some(m => m.q === qz.q)) {
+                  state.mistakes.push({ q: qz.q, ans: qz.ans, hint: qz.hint });
+                }
+                saveState();
+                fb.textContent = `再試一次！正確答案是：${qz.ans}（答錯不加金幣）`;
+                fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
               }
             });
             optsEl.appendChild(b);
           });
           box.appendChild(card);
         });
-      } else if (vocabMode === 'srs') {
-        if (!state.srs) state.srs = {};
-        const now = Date.now();
-        const dueList = u.vocab.filter(w => {
-          const s = state.srs[w.en];
-          return !s || (!s.mastered && (!s.nextAt || s.nextAt <= now));
-        }).sort((a, b) => (state.srs[a.en]?.nextAt ?? 0) - (state.srs[b.en]?.nextAt ?? 0));
-
-        const topBar = document.createElement('div');
-        topBar.className = 'flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-600 mb-4 px-1';
-        topBar.innerHTML = `<span>今日剩餘待複習：<b class="text-indigo-900">${dueList.length}</b> 字</span><span class="text-slate-500">排程：1分 / 5分 / 1天 / 3天 / 7天 / 14天</span>`;
-        box.appendChild(topBar);
-
-        if (dueList.length === 0) {
-          const doneBox = document.createElement('div');
-          doneBox.className = 'text-center py-12 px-6 rounded-3xl bg-emerald-50 border-2 border-emerald-200 space-y-3';
-          doneBox.innerHTML = `<div class="text-5xl">🎉</div><div class="font-black text-xl text-emerald-800">本主題目前沒有待複習單字！</div><div class="text-xs sm:text-sm text-emerald-700">所有單字都已排入記憶曲線，稍後到期會自動出現，或點下方按鈕重新複習全部單字。</div><button type="button" id="btn-srs-reset-all" class="mt-2 px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold btn-candy">🔄 重新複習本主題全部單字</button>`;
-          doneBox.querySelector('#btn-srs-reset-all').addEventListener('click', () => {
-            u.vocab.forEach(w => { delete state.srs[w.en]; });
-            saveState();
-            renderStage();
-          });
-          box.appendChild(doneBox);
-        } else {
-          const w = dueList[0];
-          const cardWrap = document.createElement('div');
-          cardWrap.className = 'max-w-2xl mx-auto space-y-4';
-          cardWrap.innerHTML = `
-            <div class="flip-wrap h-64 sm:h-72 cursor-pointer">
-              <div class="flip-inner" id="srs-active-flip">
-                <div class="flip-front rounded-3xl bg-white border-2 border-indigo-100 shadow-sm p-6 flex flex-col items-center justify-center text-center gap-2">
-                  <div class="flex items-center justify-center gap-3">
-                    <span class="font-cute font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">${w.en}</span>
-                    <button type="button" id="btn-srs-say" class="w-10 h-10 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-600 flex items-center justify-center text-lg border border-sky-100 btn-candy">🔊</button>
-                  </div>
-                  <div class="text-xs sm:text-sm font-bold text-slate-500">${w.pos || ''} · <span class="text-indigo-600">${w.lv || '中級'}</span></div>
-                  <div class="text-xs text-slate-400 font-medium mt-4">點擊卡片顯示中文與釋義</div>
-                </div>
-                <div class="flip-back rounded-3xl bg-slate-900 border-2 border-indigo-400 shadow-lg p-6 flex flex-col items-center justify-center text-center gap-2">
-                  <div class="font-black text-2xl sm:text-3xl text-amber-300">${w.zh}</div>
-                  <div class="text-sm font-bold text-slate-300 mt-1">${w.en} <span class="text-slate-400 font-normal">(${w.pos || ''})</span></div>
-                  <div class="text-xs text-slate-400 mt-3">點擊卡片翻回正面 · 請在下方選擇記憶熟練度</div>
-                </div>
-              </div>
-            </div>
-            <div id="srs-rating-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>`;
-
-          const flipEl = cardWrap.querySelector('#srs-active-flip');
-          cardWrap.querySelector('.flip-wrap').addEventListener('click', e => {
-            if (e.target.closest('button')) return;
-            flipEl.classList.toggle('is-flipped');
-          });
-          cardWrap.querySelector('#btn-srs-say').addEventListener('click', e => {
-            e.stopPropagation();
-            speak(w.en);
-          });
-
-          const btnGrid = cardWrap.querySelector('#srs-rating-grid');
-          SRS_INTERVALS.forEach(iv => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = `py-3.5 px-3 rounded-2xl bg-gradient-to-b ${iv.cls} text-white shadow-md btn-candy flex flex-col items-center justify-center`;
-            b.innerHTML = `<span class="font-black text-sm sm:text-base leading-tight">${iv.label}</span><span class="text-[11px] font-bold opacity-90 mt-0.5">${iv.sub}</span>`;
-            b.addEventListener('click', () => {
-              const targetTs = Date.now() + iv.ms;
-              const td = new Date(targetTs);
-              const dueDate = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
-              state.srs[w.en] = { mastered: iv.label === '熟記', label: iv.label, nextAt: targetTs, dueDate };
-              state.coins += 1;
-              if (!doneArr.includes(w.en)) doneArr.push(w.en);
-              saveState();
-              showToast(`「${w.en}」已排入 ${iv.ms >= 86400000 ? dueDate + ' (' + iv.sub + ')' : iv.sub} 複習！`, '📅');
-              renderStage();
-            });
-            btnGrid.appendChild(b);
-          });
-          box.appendChild(cardWrap);
-        }
-
-        const scheduled = u.vocab.filter(w => state.srs[w.en] && state.srs[w.en].nextAt > now && state.srs[w.en].dueDate);
-        if (scheduled.length > 0) {
-          const byDate = {};
-          scheduled.forEach(w => {
-            const dKey = state.srs[w.en].dueDate;
-            if (!byDate[dKey]) byDate[dKey] = [];
-            byDate[dKey].push(`${w.en}（${state.srs[w.en].label}）`);
-          });
-          const schedBox = document.createElement('div');
-          schedBox.className = 'max-w-2xl mx-auto mt-5 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2';
-          schedBox.innerHTML = `<div class="text-xs font-black text-indigo-800">📅 即將複習排程（到期當日會自動匯入待複習清單）</div>` +
-            Object.keys(byDate).sort().map(dk => `<div class="text-xs text-slate-700"><span class="font-bold text-indigo-700">${dk}</span>：${byDate[dk].join('、')}</div>`).join('');
-          box.appendChild(schedBox);
-        }
       } else {
-        u.vocab.forEach(w => {
+        d.vocab.forEach((w, i) => {
           const card = document.createElement('div');
-          card.className = 'mb-3 p-4 rounded-2xl bg-blue-50/70 border border-blue-200';
-          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-sm text-blue-900">${w.zh}（${w.en.length} 個字母）</span><button type="button" class="play-w px-3 py-1 rounded-full bg-blue-500 text-white text-xs font-bold btn-candy">🔊 聽提示</button></div><div class="flex gap-2"><input type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="latin" data-lpignore="true" data-form-type="other" placeholder="輸入英文單字..." class="sp-in flex-1 px-3 py-1.5 rounded-xl border-2 border-blue-200 bg-white text-sm font-bold outline-none"><button type="button" class="sp-btn px-4 py-1.5 rounded-xl bg-indigo-500 text-white text-xs font-bold btn-candy">送出</button></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          card.className = 'mb-3 p-4 rounded-2xl bg-purple-50/70 border border-purple-200';
+          card.innerHTML = `<div class="flex justify-between items-center mb-2"><span class="font-bold text-sm text-purple-900">${w.icon} ${w.zh}（${w.en.length} 個字母）</span><button type="button" class="play-w px-3 py-1 rounded-full bg-purple-500 text-white text-xs font-bold btn-candy">🔊 提示</button></div><div class="flex gap-2"><input type="text" name="spell_${i}_${Date.now()}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="latin" data-lpignore="true" data-form-type="other" placeholder="輸入英文..." class="sp-in flex-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white text-sm font-bold outline-none"><button type="button" class="sp-btn px-4 py-1.5 rounded-xl bg-pink-500 text-white text-xs font-bold btn-candy">送出</button></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
           card.querySelector('.play-w').addEventListener('click', () => speak(w.en));
           const inp = card.querySelector('.sp-in'), fb = card.querySelector('.fb');
+          const wrongArr = getDayWrong(currentDay);
+          const wrongKey = `vocabSpell_${i}`;
           card.querySelector('.sp-btn').addEventListener('click', () => {
             const val = inp.value.trim().toLowerCase();
             if (!val) return;
             fb.classList.remove('hidden');
             if (val === w.en.toLowerCase()) {
-              state.coins += 1; saveState();
-              fb.textContent = `🎉 拼對了！「${w.en}」 +1 🪙`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              playTone('correct'); updateCombo(true);
+              const alreadyDone = prog.vocabSpell.includes(i);
+              const everWrong = wrongArr.includes(wrongKey);
+              if (!alreadyDone) prog.vocabSpell.push(i);
+              if (!alreadyDone && !everWrong) {
+                state.coins += 1;
+                fb.textContent = `🎉 拼對了！「${w.en}」 +1 🪙`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              } else if (everWrong) {
+                fb.textContent = `✅ 拼對了！（此題曾答錯，不加金幣喔）`; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+              } else {
+                fb.textContent = `✅ 拼對了！「${w.en}」`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              }
+              saveState();
             } else {
-              fb.textContent = `再試一次！開頭字母是 "${w.en[0]}"`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+              playTone('wrong'); updateCombo(false);
+              if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+              saveState();
+              fb.textContent = `再試一次！開頭字母是 "${w.en[0]}"（答錯不加金幣）`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
             }
           });
           box.appendChild(card);
         });
       }
     } else if (currentStage === 'grammar') {
-      box.innerHTML = `<h4 class="font-black text-indigo-800 mb-3">✍️ 中級文法與句型挑戰</h4>`;
-      (u.grammar || []).forEach((g, i) => {
+      box.innerHTML = `<h4 class="font-black text-purple-700 text-base sm:text-lg mb-2">🧚 ${d.grammarTitle}</h4><p class="text-xs text-purple-600 font-bold mb-3">💡 ${d.grammarTip}</p>`;
+      (d.grammar || []).forEach((g, i) => {
+        const isDone = prog.grammar.includes(i);
         const card = document.createElement('div');
-        card.className = 'mb-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200';
-        card.innerHTML = `<div class="font-bold text-sm text-indigo-900 mb-2">${i + 1}. ${g.q}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        card.className = 'mb-3 p-4 rounded-2xl bg-purple-50/70 border border-purple-200';
+        card.innerHTML = `<div class="font-bold text-sm text-purple-900 mb-2">${i + 1}. ${g.q} ${isDone ? '✅' : ''}</div><div class="opts flex flex-wrap gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
         const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+        const wrongArr = getDayWrong(currentDay);
+        const wrongKey = `grammar_${i}`;
         g.options.forEach(o => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-indigo-200 text-sm font-bold btn-candy';
+          b.className = 'px-4 py-1.5 rounded-xl bg-white border border-purple-200 text-sm font-bold btn-candy';
           b.textContent = o;
           b.addEventListener('click', () => {
             fb.classList.remove('hidden');
             if (o === g.ans) {
-              state.coins += 1; markDailyTaskDone('grammar'); saveState();
-              fb.textContent = `🎉 答對了！+1 🪙（${g.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
-            } else {
-              if (!state.mistakes.some(m => m.q === g.q)) state.mistakes.push({ q: g.q, ans: g.ans });
+              playTone('correct'); updateCombo(true);
+              const alreadyDone = prog.grammar.includes(i);
+              const everWrong = wrongArr.includes(wrongKey);
+              if (!alreadyDone) prog.grammar.push(i);
+              if (!alreadyDone && !everWrong) {
+                state.coins += 1;
+                fb.textContent = `🎉 答對了！+1 🪙（${g.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              } else if (everWrong) {
+                fb.textContent = `✅ 答對了！（此題曾答錯，不加金幣喔）`; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+              } else {
+                fb.textContent = `✅ 答對了！（${g.hint}）`; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              }
+              if (prog.grammar.length >= d.grammar.length) markDailyTaskDone('grammar');
               saveState();
-              fb.textContent = `再試一次！提示：${g.hint}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+            } else {
+              playTone('wrong'); updateCombo(false);
+              if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+              if (!state.mistakes.some(m => m.q === g.q)) { state.mistakes.push({ q: g.q, ans: g.ans, hint: g.hint }); }
+              saveState();
+              fb.textContent = `再試一次！提示：${g.hint}（答錯不加金幣）`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
             }
           });
           optsEl.appendChild(b);
@@ -1123,30 +1017,56 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (currentStage === 'reading') {
       box.innerHTML = `
         <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-          <h4 class="font-black text-emerald-800">📰 ${u.readingTitle || '中級閱讀挑戰'}</h4>
-          <button type="button" id="btn-read-st" class="px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 朗讀文章</button>
+          <h4 class="font-black text-emerald-800">📖 ${d.readingTitle || '閱讀挑戰'}</h4>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btn-read-st" class="px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold btn-candy">🔊 朗讀故事</button>
+            <button type="button" id="btn-read-pause" class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold btn-candy">⏸️ 暫停</button>
+            <button type="button" id="btn-read-resume" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold btn-candy">▶️ 繼續</button>
+            <button type="button" id="btn-read-stop" class="px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold btn-candy">⏹️ 停止</button>
+          </div>
         </div>
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-sm font-medium text-slate-700 leading-relaxed mb-4">${u.story || ''}</div>`;
-      box.querySelector('#btn-read-st').addEventListener('click', () => speak(u.story || ''));
-      (u.questions || []).forEach((rq, i) => {
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-sm sm:text-base font-medium text-gray-700 leading-relaxed mb-4">${d.story || ''}</div>`;
+      box.querySelector('#btn-read-st').addEventListener('click', () => speak(d.story || ''));
+      box.querySelector('#btn-read-pause').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.pause(); } catch (e) {} });
+      box.querySelector('#btn-read-resume').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.resume(); } catch (e) {} });
+      box.querySelector('#btn-read-stop').addEventListener('click', () => stopSpeech());
+      const letters = ['(A)', '(B)', '(C)', '(D)'];
+      (d.questions || []).forEach((rq, i) => {
+        const isDone = prog.reading.includes(i);
         const card = document.createElement('div');
-        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-emerald-100';
-        card.innerHTML = `<div class="font-bold text-sm mb-2">${i + 1}. ${rq.q}</div><div class="opts flex flex-col gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-emerald-200';
+        card.innerHTML = `<div class="font-bold text-sm text-gray-800 mb-2">${i + 1}. ${rq.q} ${isDone ? '✅' : ''}</div><div class="opts flex flex-col gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
         const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
-        rq.options.forEach(o => {
+        const wrongArr = getDayWrong(currentDay);
+        const wrongKey = `reading_${i}`;
+        rq.options.forEach((o, oi) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'w-full text-left px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs sm:text-sm font-bold btn-candy';
-          b.textContent = o;
+          b.className = 'w-full text-left px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-900 btn-candy';
+          b.textContent = `${letters[oi] || ''} ${o}`;
           b.addEventListener('click', () => {
             fb.classList.remove('hidden');
             if (o === rq.ans) {
-              state.coins += 2; markDailyTaskDone('reading'); saveState();
-              fb.textContent = '🎉 答對了！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
-            } else {
-              if (!state.mistakes.some(m => m.q === rq.q)) state.mistakes.push({ q: rq.q, ans: rq.ans });
+              playTone('correct'); updateCombo(true);
+              const alreadyDone = prog.reading.includes(i);
+              const everWrong = wrongArr.includes(wrongKey);
+              if (!alreadyDone) prog.reading.push(i);
+              if (!alreadyDone && !everWrong) {
+                state.coins += 2;
+                fb.textContent = '🎉 答對了！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              } else if (everWrong) {
+                fb.textContent = '✅ 答對了！（此題曾答錯，不加金幣喔）'; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+              } else {
+                fb.textContent = '✅ 答對了！'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+              }
+              if (prog.reading.length >= d.questions.length) markDailyTaskDone('reading');
               saveState();
-              fb.textContent = `再讀一次文章找關鍵字喔！正確答案是：${rq.ans}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+            } else {
+              playTone('wrong'); updateCombo(false);
+              if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+              if (!state.mistakes.some(m => m.q === rq.q)) { state.mistakes.push({ q: rq.q, ans: rq.ans, hint: '再讀一次故事找答案喔！' }); }
+              saveState();
+              fb.textContent = `再讀一次故事看看喔！正確答案是：${rq.ans}（答錯不加金幣）`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
             }
           });
           optsEl.appendChild(b);
@@ -1154,49 +1074,65 @@ document.addEventListener('DOMContentLoaded', () => {
         box.appendChild(card);
       });
     } else if (currentStage === 'listening') {
-      const listeningQs = (Array.isArray(u.listening) && u.listening.length > 0) ? u.listening : (u.questions || []);
-      box.innerHTML = `
-        <h4 class="font-black text-cyan-800 mb-3">🎧 中級聽力挑戰（四選一）</h4>
-        <div class="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200 space-y-3 mb-4">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-ls-play" class="px-4 py-2 rounded-full bg-cyan-600 text-white text-xs font-bold btn-candy">🔊 播放聽力短文</button>
-            <button type="button" id="btn-ls-pause" class="px-3 py-2 rounded-full bg-amber-100 text-amber-800 text-xs font-bold btn-candy">⏸️ 暫停</button>
-            <button type="button" id="btn-ls-resume" class="px-3 py-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold btn-candy">▶️ 繼續</button>
-            <button type="button" id="btn-ls-stop" class="px-3 py-2 rounded-full bg-slate-200 text-slate-700 text-xs font-bold btn-candy">⏹️ 停止</button>
-            <button type="button" id="btn-ls-toggle" class="px-3.5 py-2 rounded-full bg-white text-cyan-700 border border-cyan-200 text-xs font-bold btn-candy">👀 看逐字稿</button>
-          </div>
-          <div id="ls-script" class="hidden p-3 rounded-xl bg-white border border-cyan-100 text-xs font-medium text-slate-700 leading-relaxed">${u.story || ''}</div>
-        </div>`;
-      box.querySelector('#btn-ls-play').addEventListener('click', () => speak(u.story || ''));
-      box.querySelector('#btn-ls-pause').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.pause(); } catch (e) {} });
-      box.querySelector('#btn-ls-resume').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.resume(); } catch (e) {} });
-      box.querySelector('#btn-ls-stop').addEventListener('click', () => stopSpeech());
-      box.querySelector('#btn-ls-toggle').addEventListener('click', () => box.querySelector('#ls-script').classList.toggle('hidden'));
-      listeningQs.forEach((lq, i) => {
-        const card = document.createElement('div');
-        card.className = 'mb-3 p-4 rounded-2xl bg-white border border-cyan-200';
-        card.innerHTML = `<div class="font-bold text-sm mb-2">${i + 1}. ${lq.q}</div><div class="opts flex flex-col gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
-        const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
-        lq.options.forEach(o => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'w-full text-left px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-xs sm:text-sm font-bold btn-candy';
-          b.textContent = o;
-          b.addEventListener('click', () => {
-            fb.classList.remove('hidden');
-            if (o === lq.ans) {
-              state.coins += 2; markDailyTaskDone('listening'); saveState();
-              fb.textContent = '🎉 答對了！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
-            } else {
-              if (!state.mistakes.some(m => m.q === lq.q)) state.mistakes.push({ q: lq.q, ans: lq.ans });
-              saveState();
-              fb.textContent = `再聽一次看看喔！正確答案是：${lq.ans}`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
-            }
+      const letters = ['(A)', '(B)', '(C)', '(D)'];
+      const list = Array.isArray(d.listening) ? d.listening : [];
+      box.innerHTML = `<h4 class="font-black text-cyan-800 mb-3">🎧 聽力挑戰（共 ${list.length} 題，GEPT 初級四選一）</h4>`;
+      if (list.length === 0) {
+        box.innerHTML += `<div class="text-center py-6 rounded-2xl bg-cyan-50 border border-cyan-200 text-sm font-bold text-cyan-700">今天目前沒有聽力題目喔！</div>`;
+      } else {
+        list.forEach((lq, i) => {
+          const isDone = prog.listening.includes(i);
+          const card = document.createElement('div');
+          card.className = 'mb-3 p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200';
+          card.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-2"><span class="font-bold text-sm text-cyan-900">${i + 1}. ${lq.q} ${isDone ? '✅' : ''}</span><div class="flex flex-wrap gap-1.5"><button type="button" class="btn-lq-script px-2.5 py-1 rounded-full bg-white text-cyan-700 border border-cyan-200 text-xs font-bold btn-candy">👀 看聽力稿</button><button type="button" class="btn-lq-play px-3 py-1 rounded-full bg-cyan-500 text-white text-xs font-bold btn-candy">🔊 播放</button><button type="button" class="btn-lq-pause px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold btn-candy">⏸️ 暫停</button><button type="button" class="btn-lq-resume px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold btn-candy">▶️ 繼續</button><button type="button" class="btn-lq-stop px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold btn-candy">⏹️ 停止</button></div></div><div class="lq-script hidden mb-2 p-2.5 rounded-xl bg-white border border-cyan-100 text-xs font-bold text-cyan-900">🎧 ${lq.say}</div><div class="opts flex flex-col gap-2"></div><div class="fb text-xs font-bold mt-2 hidden"></div>`;
+          const scriptBtn = card.querySelector('.btn-lq-script');
+          const scriptEl = card.querySelector('.lq-script');
+          scriptBtn.addEventListener('click', () => {
+            const isHidden = scriptEl.classList.toggle('hidden');
+            scriptBtn.textContent = isHidden ? '👀 看聽力稿' : '🙈 隱藏聽力稿';
           });
-          optsEl.appendChild(b);
+          card.querySelector('.btn-lq-play').addEventListener('click', () => speak(lq.say));
+          card.querySelector('.btn-lq-pause').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.pause(); } catch (e) {} });
+          card.querySelector('.btn-lq-resume').addEventListener('click', () => { try { if ('speechSynthesis' in window) window.speechSynthesis.resume(); } catch (e) {} });
+          card.querySelector('.btn-lq-stop').addEventListener('click', () => stopSpeech());
+          const optsEl = card.querySelector('.opts'), fb = card.querySelector('.fb');
+          const wrongArr = getDayWrong(currentDay);
+          const wrongKey = `listening_${i}`;
+          lq.options.forEach((o, oi) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'w-full text-left px-4 py-2 rounded-xl bg-white hover:bg-cyan-100 border border-cyan-200 text-xs sm:text-sm font-bold text-gray-800 btn-candy';
+            b.textContent = `${letters[oi] || ''} ${o}`;
+            b.addEventListener('click', () => {
+              fb.classList.remove('hidden');
+              if (o === lq.ans) {
+                playTone('correct'); updateCombo(true);
+                const alreadyDone = prog.listening.includes(i);
+                const everWrong = wrongArr.includes(wrongKey);
+                if (!alreadyDone) prog.listening.push(i);
+                if (!alreadyDone && !everWrong) {
+                  state.coins += 2;
+                  fb.textContent = '🎉 答對了！+2 🪙'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                } else if (everWrong) {
+                  fb.textContent = '✅ 答對了！（此題曾答錯，不加金幣喔）'; fb.className = 'fb text-xs font-bold mt-2 text-amber-600';
+                } else {
+                  fb.textContent = '✅ 答對了！'; fb.className = 'fb text-xs font-bold mt-2 text-emerald-600';
+                }
+                if (prog.listening.length >= list.length) markDailyTaskDone('listening');
+                saveState();
+              } else {
+                playTone('wrong'); updateCombo(false);
+                if (!wrongArr.includes(wrongKey)) wrongArr.push(wrongKey);
+                if (!state.mistakes.some(m => m.q === lq.q)) { state.mistakes.push({ q: lq.q, ans: lq.ans, hint: '再聽一次看看喔！' }); }
+                saveState();
+                fb.textContent = `再聽一次看看喔！正確答案是：${lq.ans}（答錯不加金幣）`; fb.className = 'fb text-xs font-bold mt-2 text-rose-500';
+              }
+            });
+            optsEl.appendChild(b);
+          });
+          box.appendChild(card);
         });
-        box.appendChild(card);
-      });
+      }
     } else {
       box.innerHTML = `<h4 class="font-black text-amber-800 mb-3">👾 錯題小怪獸復仇區</h4>`;
       if (!state.mistakes || state.mistakes.length === 0) {
@@ -1210,6 +1146,7 @@ document.addEventListener('DOMContentLoaded', () => {
             state.mistakes.splice(idx, 1);
             state.coins += 1;
             saveState();
+            playTone('correct');
             renderStage();
           });
           box.appendChild(card);
@@ -1218,19 +1155,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function renderPlan() {
-    const grid = document.getElementById('plan-grid');
-    if (!grid) return;
-    grid.innerHTML = PLAN_16_WEEKS.map(p => `
-      <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-100">
-        <div class="text-xs font-black text-indigo-600">${p.m}・${p.w}</div>
-        <div class="font-black text-slate-800 mt-1">${p.title}</div>
-        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${p.desc}</p>
-      </div>`).join('');
-  }
-
   function renderRewards() {
-    updateHeader();
+    document.getElementById('shop-coins').textContent = state.coins || 0;
     const list = document.getElementById('reward-list');
     if (!list) return;
     list.innerHTML = '';
@@ -1238,20 +1164,40 @@ document.addEventListener('DOMContentLoaded', () => {
       const can = state.coins >= item.coinCost;
       const card = document.createElement('div');
       card.className = 'flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-slate-50/70 border border-slate-200';
-      card.innerHTML = `<div><div class="font-black text-slate-800">${item.name}</div><div class="text-amber-600 font-bold text-sm">🪙 ${item.coinCost} 金幣</div></div><button type="button" class="btn-redeem px-5 py-2 rounded-full ${can ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-400'} font-bold text-sm btn-candy">兌換</button>`;
+      card.innerHTML = `<div><div class="font-black text-slate-800">${item.name}</div><div class="text-amber-600 font-bold text-sm">🪙 ${item.coinCost} 金幣</div></div><button type="button" class="btn-redeem px-5 py-2 rounded-full ${can ? 'bg-pink-500 text-white' : 'bg-slate-200 text-slate-400'} font-bold text-sm btn-candy">兌換</button>`;
       card.querySelector('.btn-redeem').addEventListener('click', () => {
         if (!can) return showToast('金幣不足喔！', '🪙');
         state.coins -= item.coinCost;
+        state.redeemHistory.unshift({ name: item.name, cost: item.coinCost, at: new Date().toLocaleString('zh-TW') });
         saveState();
         showToast(`已兌換「${item.name}」！`, '🎁');
         renderRewards();
       });
       list.appendChild(card);
     });
+    const histEl = document.getElementById('redeem-history-list');
+    const histCnt = document.getElementById('history-count');
+    if (histCnt) histCnt.textContent = `共 ${state.redeemHistory.length} 筆`;
+    if (histEl) {
+      histEl.innerHTML = state.redeemHistory.length === 0
+        ? '<div class="text-center py-4 text-gray-400 text-xs font-bold">目前還沒有兌換紀錄喔，快去闖關賺金幣吧！</div>'
+        : state.redeemHistory.map(h => `<div class="p-3 rounded-xl bg-pink-50 border border-pink-100 flex justify-between text-xs font-bold"><span>🎁 ${h.name}</span><span class="text-gray-500">${h.at} (-${h.cost}🪙)</span></div>`).join('');
+    }
+  }
+
+  function renderMap() {
+    const grid = document.getElementById('map-grid');
+    if (!grid) return;
+    grid.innerHTML = WEEKS_12.map(w => `
+      <div class="p-4 rounded-2xl border-2 ${w.unlocked ? 'bg-pink-50 border-pink-300' : 'bg-white border-purple-100'}">
+        <div class="text-xs font-black text-purple-600">第 ${w.w} 週</div>
+        <div class="font-black text-gray-800 mt-1">${w.topic}</div>
+        <div class="text-xs text-gray-500 mt-1">文法：${w.grammar}｜任務：${w.task}</div>
+      </div>`).join('');
   }
 
   // ==================== STORY LIBRARY (IndexedDB) ====================
-  const LIB_DB_NAME = 'gept_intermediate_lib_db';
+  const LIB_DB_NAME = 'gept_junior_lib_db';
   const LIB_STORE_NAME = 'files';
   let activeFolderName = null;
   let activeBlobUrls = [];
@@ -1322,7 +1268,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800">
         <span>📌 當週書櫃：${cur}${nxt ? `　｜　⏭️ 下週：${nxt}` : ''}</span>
         <div class="flex gap-2">
-          <button type="button" id="btn-home-open-lib" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold btn-candy">📂 開啟閱讀</button>
+          <button type="button" id="btn-home-open-lib" class="px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-bold btn-candy">📂 開啟閱讀</button>
           <button type="button" id="btn-home-del-lib" class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-bold btn-candy">🗑️ 刪除當週</button>
         </div>
       </div>`;
@@ -1358,7 +1304,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 shrink-0">${isCur ? '📌 當週' : isNxt ? '⏭️ 下週' : `PDF ${pdfCount} / 音檔 ${audioCount}`}</span>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="b-open px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">📂 開啟</button>
+          <button type="button" class="b-open px-2.5 py-1 rounded-lg bg-pink-500 text-white text-[10px] font-bold">📂 開啟</button>
           <button type="button" class="b-cur px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-bold">設為當週</button>
           <button type="button" class="b-nxt px-2.5 py-1 rounded-lg bg-sky-500 text-white text-[10px] font-bold">設為下週</button>
           <button type="button" class="b-del ml-auto px-2.5 py-1 rounded-lg bg-rose-100 text-rose-600 text-[10px] font-bold">🗑️ 刪除</button>
@@ -1444,10 +1390,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetFolder = ov || detectFolderName((pdfs[0] || audios[0]).name);
     ensureLibQueueState();
     for (const f of pdfs) {
-      await saveLibFile({ id: 'gi_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'pdf', blob: f });
+      await saveLibFile({ id: 'gj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'pdf', blob: f });
     }
     for (const f of audios) {
-      await saveLibFile({ id: 'gi_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'audio', blob: f });
+      await saveLibFile({ id: 'gj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: f.name, folder: targetFolder, kind: 'audio', blob: f });
     }
     if (!state.libQueue.current) state.libQueue.current = targetFolder;
     else if (!state.libQueue.next && state.libQueue.current !== targetFolder) state.libQueue.next = targetFolder;
@@ -1466,116 +1412,73 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`🎉 讀完「${activeFolderName}」獲得 +2 🪙 金幣！`, '✨');
     renderLibrary();
   });
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playTone('click');
+      currentStage = btn.dataset.stage;
+      updateDayUI();
+      renderStage();
+    });
+  });
+  document.getElementById('btn-speed').addEventListener('click', () => {
+    slowSpeech = !slowSpeech;
+    document.getElementById('speed-label').textContent = slowSpeech ? '慢速' : '正常';
+  });
   document.getElementById('btn-open-daily-log').addEventListener('click', openDailyLogModal);
   document.getElementById('btn-close-daily-log').addEventListener('click', () => document.getElementById('daily-log-modal').classList.add('hidden'));
   document.getElementById('btn-next-mission-set').addEventListener('click', () => {
     state.missionSet = (state.missionSet || 1) + 1;
     state.missionDone = {};
-    const keys = Object.keys(INTERMEDIATE_UNITS);
-    currentUnit = keys[(keys.indexOf(currentUnit) + 1) % keys.length];
+    const keys = Object.keys(WEEK1);
+    currentDay = keys[(keys.indexOf(currentDay) + 1) % keys.length];
     saveState();
     renderDailyMission();
-    renderUnitTabs();
+    renderDayTabs();
+    updateDayUI();
     renderStage();
     showToast(`已切換為第 ${state.missionSet} 組新任務！`, '🔄');
   });
-
-  document.querySelectorAll('.nav-btn, .nav-m-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {
-    currentStage = b.dataset.stage;
-    renderStage();
-  }));
-  document.getElementById('btn-speed').addEventListener('click', () => {
-    slowSpeech = !slowSpeech;
-    document.getElementById('speed-label').textContent = slowSpeech ? '慢速' : '正常';
+  document.getElementById('btn-open-avatar').addEventListener('click', () => {
+    const w = document.getElementById('avatar-options'); w.innerHTML = '';
+    AVATARS.forEach(a => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'text-3xl p-2 rounded-2xl bg-pink-50 border-2 border-pink-200 btn-candy'; b.textContent = a;
+      b.addEventListener('click', () => { state.avatar = a; saveState(); document.getElementById('avatar-modal').classList.add('hidden'); });
+      w.appendChild(b);
+    });
+    document.getElementById('avatar-modal').classList.remove('hidden');
   });
-  document.getElementById('btn-float-top').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  const emailModal = document.getElementById('email-modal');
-  const nameInput = document.getElementById('student-name-input');
-  const emailInput = document.getElementById('email-bind-input');
-  const emailStatus = document.getElementById('email-current-status');
-  const unbindBtn = document.getElementById('btn-unbind-email');
-
+  document.getElementById('btn-close-avatar').addEventListener('click', () => document.getElementById('avatar-modal').classList.add('hidden'));
+  document.getElementById('btn-open-install').addEventListener('click', () => document.getElementById('install-modal').classList.remove('hidden'));
+  document.getElementById('btn-close-install').addEventListener('click', () => document.getElementById('install-modal').classList.add('hidden'));
   document.getElementById('btn-open-email').addEventListener('click', () => {
-    nameInput.value = studentName || state.studentName || '';
-    emailInput.value = boundEmail || '';
-    if (boundEmail) {
-      emailStatus.textContent = `✅ 目前已綁定：${studentName ? studentName + '（' + boundEmail + '）' : boundEmail}`;
-      emailStatus.classList.remove('hidden');
-      unbindBtn.classList.remove('hidden');
-    } else {
-      emailStatus.classList.add('hidden');
-      unbindBtn.classList.add('hidden');
-    }
-    emailModal.classList.remove('hidden');
+    document.getElementById('email-bind-input').value = boundEmail || '';
+    document.getElementById('email-modal').classList.remove('hidden');
   });
-  document.getElementById('btn-cancel-email').addEventListener('click', () => emailModal.classList.add('hidden'));
-  document.getElementById('btn-unbind-email').addEventListener('click', () => {
-    localStorage.removeItem(EMAIL_KEY);
-    localStorage.removeItem(NAME_KEY);
-    boundEmail = '';
-    studentName = '';
-    emailModal.classList.add('hidden');
-    updateHeader();
-    showToast('已登出帳號', '📧');
-  });
-  document.getElementById('btn-confirm-email').addEventListener('click', async () => {
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim().toLowerCase();
-    if (!name || !email) return showToast('請輸入姓名與 Email', '⚠️');
-    localStorage.setItem(EMAIL_KEY, email);
-    localStorage.setItem(NAME_KEY, name);
+  document.getElementById('btn-cancel-email').addEventListener('click', () => document.getElementById('email-modal').classList.add('hidden'));
+  document.getElementById('btn-confirm-email').addEventListener('click', () => {
+    const email = document.getElementById('email-bind-input').value.trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast('請輸入正確的 Email 格式喔！', '⚠️');
+    localStorage.setItem(EMAIL_STORAGE_KEY, email);
     boundEmail = email;
-    studentName = name;
-    const cloudData = await loadFromCloud(email);
-    if (cloudData && cloudData.state) {
-      state = { ...defaultState(), ...cloudData.state, studentName: name };
-      showToast(`歡迎回來 ${name}！已從雲端自動同步進度`, '☁️');
-    } else {
-      state = loadState(`${STORAGE_KEY}__${email}`);
-      state.studentName = name;
-      showToast(`歡迎 ${name}！紀錄已綁定並同步至雲端`, '✅');
-    }
+    state = loadState(`${STORAGE_KEY}__${email}`);
     saveState();
-    emailModal.classList.add('hidden');
+    document.getElementById('email-modal').classList.add('hidden');
     renderDailyMission();
-    renderUnitTabs();
+    renderDayTabs();
+    updateDayUI();
     renderStage();
+    showToast('已綁定 Email 並載入紀錄！', '✅');
   });
 
-  document.getElementById('btn-export-json').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ app: 'GEPT 中級 4 個月冒險樂園', boundEmail, studentName, state }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gept_intermediate_backup.json'; a.click();
-    showToast('已匯出備份檔 (gept_intermediate_backup.json)！', '📤');
-  });
-  document.getElementById('input-import-json').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => {
-      try {
-        const p = JSON.parse(String(r.result));
-        if (p.boundEmail) { boundEmail = String(p.boundEmail).trim().toLowerCase(); localStorage.setItem(EMAIL_KEY, boundEmail); }
-        if (p.studentName) { studentName = String(p.studentName).trim(); localStorage.setItem(NAME_KEY, studentName); }
-        state = { ...defaultState(), ...(p.state || p) };
-        saveState();
-        renderDailyMission();
-        renderUnitTabs();
-        renderStage();
-        showToast('🎉 已成功還原學習紀錄！', '📥');
-      } catch (err) { showToast('備份檔格式錯誤', '⚠️'); }
-    };
-    r.readAsText(f);
-  });
-
+  // Initial render
+  updateHeader();
   renderDailyMission();
-  renderUnitTabs();
-  renderPlan();
+  renderDayTabs();
+  updateDayUI();
   renderStage();
   renderHomeLibraryCard();
-  updateHeader();
 });
 </script>
 </body>
